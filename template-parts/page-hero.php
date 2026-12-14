@@ -41,7 +41,7 @@ $title_size = $long_title ? 'text-[44px] lg:text-[72px]' : 'text-[56px] lg:text-
     </div>
     <?php if ($photo) : ?>
       <?php if ($photo_alt) : ?><!-- Alt de la foto: "<?php echo esc_html($photo_alt); ?>" --><?php endif; ?>
-      <?php teg_photo_placeholder($photo, 'aspect-[4/3] rounded-card border-[6px] border-masa shadow-[10px_10px_0_rgba(26,25,25,0.35)] lg:rotate-2', true); ?>
+      <?php teg_photo_placeholder($photo, 'aspect-[4/3] rounded-card border-[6px] border-masa shadow-[10px_10px_0_rgba(26,25,25,0.35)] lg:rotate-2', true, $args['photo_src'] ?? array()); ?>
     <?php endif; ?>
   </div>
 </section>

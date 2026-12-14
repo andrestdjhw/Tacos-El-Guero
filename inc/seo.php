@@ -240,7 +240,7 @@ function teg_menu_schema() {
       if (!empty($item['description'])) {
         $menu_item['description'] = $item['description'];
       }
-      if (!empty($item['image'])) {
+      if (!empty($item['image']) && empty($item['stock'])) { // El stock no va a Google
         $menu_item['image'] = teg_img($item['image']);
       }
       if ($offers) {

@@ -11,6 +11,7 @@ get_template_part('template-parts/page-hero', null, array(
   // TODO: [CONFIRMAR] que el cliente autoriza publicar la foto de El Güero frente al letrero (la del branding).
   // TODO: [PENDIENTE foto 10] tacos-el-guero-team.webp
   'photo'     => 'FOTO 10 · El Güero frente al letrero',
+  'photo_src' => array('src' => 'menu/taco-order-5-wisconsin-dells.webp', 'alt' => 'Taco on a homemade corn tortilla at Tacos El Güero', 'position' => '50% 60%'),
   'photo_alt' => '[Nombre], owner of Tacos El Güero, in front of the restaurant on Broadway in Wisconsin Dells',
 ));
 ?>

@@ -18,12 +18,24 @@ $handle = teg('social.instagram_handle');
       <?php endif; ?>
     </p>
     <div class="grid grid-cols-2 grid-rows-[150px_150px_150px] gap-3.5 lg:grid-cols-[2fr_1fr_1fr_1.4fr] lg:grid-rows-[200px_200px]">
-      <?php teg_photo_placeholder('UGC 1', 'rounded-xl lg:row-span-2'); ?>
-      <?php teg_photo_placeholder('UGC 2', 'rounded-xl'); ?>
-      <?php teg_photo_placeholder('UGC 3', 'rounded-xl'); ?>
-      <?php teg_photo_placeholder('UGC 4 (video)', 'rounded-xl lg:col-start-4 lg:row-span-2 lg:row-start-1'); ?>
-      <?php teg_photo_placeholder('UGC 5', 'rounded-xl'); ?>
-      <?php teg_photo_placeholder('UGC 6', 'rounded-xl'); ?>
+      <?php
+      // Fotos reales de Toast mientras llegan las de clientes / Instagram.
+      $ugc = array(
+        array('UGC 1', 'rounded-xl lg:row-span-2', 1),
+        array('UGC 2', 'rounded-xl', 3),
+        array('UGC 3', 'rounded-xl', 6),
+        array('UGC 4 (video)', 'rounded-xl lg:col-start-4 lg:row-span-2 lg:row-start-1', 5),
+        array('UGC 5', 'rounded-xl', 9),
+        array('UGC 6', 'rounded-xl', 10),
+      );
+      foreach ($ugc as $tile) {
+        teg_photo_placeholder($tile[0], 'h-full ' . $tile[1], false, array(
+          'src'      => 'menu/taco-order-' . $tile[2] . '-wisconsin-dells.webp',
+          'alt'      => 'Taco on a homemade corn tortilla at Tacos El Güero',
+          'position' => '50% 60%',
+        ));
+      }
+      ?>
     </div>
   </div>
 </section>

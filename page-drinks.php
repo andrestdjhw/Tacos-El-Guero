@@ -18,6 +18,7 @@ get_template_part('template-parts/page-hero', null, array(
   'intro'     => 'Horchata and jamaica, Mexican Coke in the glass bottle, Jarritos in five flavors and Topo Chico. The classics, ice cold.',
   // TODO: [PENDIENTE foto 7] horchata-jamaica-wisconsin-dells.webp
   'photo'     => 'FOTO 7 · Horchata y jamaica grandes',
+  'photo_src' => array('src' => 'stock/stock-drinks.webp', 'alt' => 'Three glasses of a creamy rice drink', 'stock' => true),
   'photo_alt' => 'Large horchata and jamaica aguas frescas next to tacos at Tacos El Güero',
 ));
 ?>

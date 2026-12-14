@@ -37,7 +37,10 @@ function teg_link($key, $campaign = '') {
 function teg_item_link($item_id, $campaign = '') {
   $item = teg_item($item_id);
   $base = teg('links.order');
-  if ($item && !empty($item['toast_guid']) && !empty($item['toast_slug'])) {
+  if ($item && !empty($item['toast_url'])) {
+    // Link completo del platillo copiado de Toast (…/item-{slug}_{guid}).
+    $base = $item['toast_url'];
+  } elseif ($item && !empty($item['toast_guid']) && !empty($item['toast_slug'])) {
     $base = untrailingslashit($base) . '/item-' . $item['toast_slug'] . '_' . $item['toast_guid'];
   }
   if (!$campaign) {
@@ -148,7 +151,11 @@ function teg_can_see_notes() {
  * Espacio de foto pendiente (rayado). La etiqueta solo la ven los editores.
  * BRIEF 7: nada de stock ni IA hasta que lleguen las fotos reales.
  */
-function teg_photo_placeholder($label, $classes = '', $dark = false) {
+function teg_photo_placeholder($label, $classes = '', $dark = false, $photo = array()) {
+  if (!empty($photo['src'])) {
+    teg_photo($photo['src'], $photo['alt'] ?? '', $classes, !empty($photo['stock']), $label, $photo['position'] ?? '');
+    return;
+  }
   $variant = $dark ? 'ph ph-dark' : 'ph';
   echo '<!-- TODO: [PENDIENTE foto real] ' . esc_html($label) . ' -->';
   echo '<div class="' . esc_attr($variant . ' ' . $classes) . '" aria-hidden="true">';
@@ -156,6 +163,26 @@ function teg_photo_placeholder($label, $classes = '', $dark = false) {
     echo '<span class="ph-label">' . esc_html($label) . '</span>';
   }
   echo '</div>';
+}
+
+/**
+ * Foto en el lugar de un placeholder. $file es relativo a assets/img.
+ * Si es stock (temporal) deja el TODO con la foto que debe ir ahí.
+ */
+function teg_photo($file, $alt, $classes = '', $stock = false, $label = '', $position = '') {
+  if ($stock) {
+    echo '<!-- TODO: foto de stock temporal (' . esc_html($file) . '). Reemplazar por: ' . esc_html($label) . ' -->';
+  }
+  $size = wp_getimagesize(get_theme_file_path('/assets/img/' . $file)) ?: array(800, 600);
+  printf(
+    '<img class="%s" src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"%s>',
+    esc_attr(trim('block w-full object-cover ' . $classes)),
+    esc_url(teg_img($file)),
+    esc_attr($alt),
+    (int) $size[0],
+    (int) $size[1],
+    $position ? ' style="object-position:' . esc_attr($position) . '"' : ''
+  );
 }
 
 /** Ícono de flor de talavera (va en los botones, BRIEF 8). */

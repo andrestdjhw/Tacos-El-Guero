@@ -16,6 +16,7 @@ get_template_part('template-parts/page-hero', null, array(
   'intro'      => 'Tacos El Güero serves ten traditional taco cuts on homemade corn tortillas, made fresh every day at 231 Broadway in downtown Wisconsin Dells. Every taco is ' . $taco_price . ' and comes with cilantro and onion.',
   // TODO: [PENDIENTE foto 3] street-tacos-wisconsin-dells.webp
   'photo'      => 'FOTO 3 · Tres tacos de cortes distintos con limón y cebollitas',
+  'photo_src' => array('src' => 'stock/stock-taco-platter.webp', 'alt' => 'Large platter of tacos with lime and salsa', 'stock' => true),
   'photo_alt'  => 'Three street tacos on homemade corn tortillas with cilantro and onion at Tacos El Güero, Wisconsin Dells',
   'actions'    => '<a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="' . esc_url(teg_link('order', 'tacos_page')) . '"' . teg_track_attrs('order_click', 'tacos_page') . '>Order your tacos ' . teg_flor() . '</a>'
     . '<a class="btn btn-serrano" href="' . esc_url(home_url('/menu/')) . '">See the full menu</a>',
@@ -77,7 +78,7 @@ get_template_part('template-parts/page-hero', null, array(
 <section class="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-[100px]" aria-labelledby="tortilla-title">
   <?php
   // TODO: [PENDIENTE foto 2] homemade-corn-tortillas-tacos-el-guero.webp (tortilla en la prensa / comal).
-  teg_photo_placeholder('FOTO 2 · Tortillas en la prensa y el comal', 'aspect-[4/3] rounded-card');
+  teg_photo_placeholder('FOTO 2 · Tortillas en la prensa y el comal', 'aspect-[4/3] rounded-card', false, array('src' => 'stock/stock-comal.webp', 'alt' => 'Masa cooking in a pan over an open fire', 'stock' => true));
   ?>
   <div>
     <h2 id="tortilla-title" class="t-display text-[52px] text-serrano lg:text-[76px]">It starts with <span class="text-salsa">the tortilla</span></h2>

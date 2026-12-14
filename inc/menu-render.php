@@ -23,8 +23,10 @@ function teg_menu_card($item, $args = array()) {
   $available = !empty($item['available']);
   ?>
   <article class="sticker-tilt flex flex-col rounded-card border-2 border-comal bg-white p-6 shadow-[6px_6px_0_var(--color-comal)] <?php echo esc_attr($args['class']); ?>">
-    <?php if (!empty($item['image'])) : /* Foto real (Toast) del artículo: tiene prioridad sobre la ilustración. */ ?>
-      <img class="-mx-6 -mt-6 mb-5 aspect-[4/3] w-[calc(100%+3rem)] max-w-none rounded-t-[calc(var(--radius-card)-2px)] border-b-2 border-comal object-cover object-[50%_62%]" src="<?php echo esc_url(teg_img($item['image'])); ?>" alt="<?php echo esc_attr($item['alt'] ?? $item['name']); ?>" width="540" height="720" loading="lazy" decoding="async">
+    <?php if (!empty($item['image'])) : /* Foto del artículo (Toast o stock temporal): tiene prioridad sobre la ilustración. */
+      $size = wp_getimagesize(get_theme_file_path('/assets/img/' . $item['image'])) ?: array(540, 720); ?>
+      <?php if (!empty($item['stock'])) : ?><!-- TODO: foto de stock temporal (<?php echo esc_html($item['image']); ?>). Reemplazar por la foto real de Toast antes del lanzamiento. --><?php endif; ?>
+      <img class="-mx-6 -mt-6 mb-5 aspect-[4/3] w-[calc(100%+3rem)] max-w-none rounded-t-[calc(var(--radius-card)-2px)] border-b-2 border-comal object-cover <?php echo empty($item['stock']) ? 'object-[50%_62%]' : ''; ?>" src="<?php echo esc_url(teg_img($item['image'])); ?>" alt="<?php echo esc_attr($item['alt'] ?? $item['name']); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" loading="lazy" decoding="async">
     <?php elseif ($args['image']) : ?>
       <img class="mx-auto mb-4 h-[100px] w-auto <?php echo $args['flip'] ? '-scale-x-100' : ''; ?>" src="<?php echo esc_url(teg_img($args['image'])); ?>" alt="" loading="lazy">
     <?php endif; ?>

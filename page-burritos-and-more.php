@@ -13,6 +13,7 @@ get_template_part('template-parts/page-hero', null, array(
   'intro'      => 'Not a taco person today? Every meat on our menu also goes into burritos, bowls, quesadillas, mulitas, sopes and specialty fries.',
   // TODO: [PENDIENTE foto 6] family-mexican-food-wisconsin-dells.webp (mesa con burrito, quesadilla, chips y guac).
   'photo'      => 'FOTO 6 · Mesa familiar con burrito, quesadilla, chips y guac',
+  'photo_src' => array('src' => 'stock/stock-burrito-plate.webp', 'alt' => 'Burrito with chips and salsa on a plate', 'stock' => true),
   'photo_alt'  => 'Burrito, quesadilla, chips and guacamole on a family table at Tacos El Güero in Wisconsin Dells',
   'actions'    => '<a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="' . esc_url(teg_link('order', 'burritos_page')) . '"' . teg_track_attrs('order_click', 'burritos_page') . '>Order for pickup ' . teg_flor() . '</a>'
     . '<a class="btn btn-serrano" href="' . esc_url(home_url('/menu/')) . '">See the Menu</a>',

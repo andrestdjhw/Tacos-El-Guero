@@ -26,6 +26,7 @@ get_template_part('template-parts/page-hero', null, array(
   'intro'     => 'Tacos El Güero is at 231 Broadway in downtown Wisconsin Dells, WI 53965. Walk in and order at the counter, or order ahead on Toast and pick up.',
   // TODO: [PENDIENTE foto 8] tacos-el-guero-231-broadway.webp (fachada con el letrero, de día).
   'photo'     => 'FOTO 8 · Fachada con el letrero, de día',
+  'photo_src' => array('src' => 'stock/stock-patio.webp', 'alt' => 'Restaurant patio with string lights at dusk', 'stock' => true),
   'photo_alt' => 'Tacos El Güero storefront and sign at 231 Broadway in downtown Wisconsin Dells',
   'actions'   => '<a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="' . esc_url(teg_link('maps')) . '"' . $maps_attrs . '>Get Directions ' . teg_flor() . '</a>'
     . '<a class="btn btn-serrano" href="' . esc_url(teg_link('order', 'visit_page')) . '"' . teg_track_attrs('order_click', 'visit_page') . '>Order Ahead</a>',

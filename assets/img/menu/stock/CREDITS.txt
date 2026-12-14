@@ -1,0 +1,19 @@
+Fotos de stock TEMPORALES (WordPress Photo Directory, licencia CC0).
+Reemplazar por fotos reales antes del lanzamiento (BRIEF: nada de stock).
+
+stock-quesabirria-consome.webp  https://wordpress.org/photos/photo/58169e6dbd/  (CC0)
+stock-quesabirria-side.webp  https://wordpress.org/photos/photo/516b098962/  (CC0)
+stock-burrito.webp  https://wordpress.org/photos/photo/9496790155/  (CC0)
+stock-burrito-dinner.webp  https://wordpress.org/photos/photo/1626aaceb0/  (CC0)
+stock-nachos.webp  https://wordpress.org/photos/photo/2416afc04f/  (CC0)
+stock-guac-chips.webp  https://wordpress.org/photos/photo/8886a8421d/  (CC0)
+stock-chips-salsa.webp  https://wordpress.org/photos/photo/34169d61d4/  (CC0)
+stock-side-fries.webp  https://wordpress.org/photos/photo/7236ad2260/  (CC0)
+stock-pizza-birria.webp  https://wordpress.org/photos/photo/2816af360b/  (CC0)
+stock-quesadilla.webp  https://wordpress.org/photos/photo/2116b08cdd/  (CC0)
+stock-quesadilla-queso.webp  https://wordpress.org/photos/photo/3276aff5cc/  (CC0)
+stock-mulita.webp  https://wordpress.org/photos/photo/5216aace80/  (CC0)
+stock-sope.webp  https://wordpress.org/photos/photo/5536af3d11/  (CC0)
+stock-burrito-bowl.webp  https://wordpress.org/photos/photo/4136b12471/  (CC0)
+stock-specialty-fries.webp  https://wordpress.org/photos/photo/6456abf2d9/  (CC0)
+stock-consome-side.webp  https://wordpress.org/photos/photo/2836aff948/  (CC0)

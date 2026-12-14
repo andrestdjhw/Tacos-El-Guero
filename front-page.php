@@ -32,7 +32,12 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
         <?php
         // TODO: [PENDIENTE foto 1b] tacos-plate-top-view-wisconsin-dells.webp (cenital, recorte circular).
         // Alt: "Quesabirria tacos with melted cheese and a cup of birria consomé at Tacos El Güero in Wisconsin Dells"
-        teg_photo_placeholder('FOTO 1b · Quesabirria y tacos desde arriba, en plato', 'size-full rounded-full p-20', true);
+        // Foto real de Toast (Taco Dinner) mientras llega la 1b.
+        teg_photo_placeholder('FOTO 1b · Quesabirria y tacos desde arriba, en plato', 'size-full rounded-full', true, array(
+          'src' => 'menu/taco-dinner-wisconsin-dells.webp',
+          'alt' => 'Taco Dinner with Mexican rice and beans at Tacos El Güero in Wisconsin Dells',
+          'position' => '50% 58%',
+        ));
         ?>
       </div>
       <img class="absolute -left-5 top-[60px] w-[90px] -rotate-[14deg] drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:-left-[70px] lg:w-[150px]" src="<?php echo esc_url(teg_img('ic-lime.png')); ?>" alt="" width="254" height="200">
@@ -146,13 +151,13 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
   <ol class="grid gap-5 lg:grid-cols-[1.3fr_1fr_1fr]">
     <?php
     $steps = array(
-      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa'),
-      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa'),
-      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal'),
+      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa', 'stock/stock-tortillas.webp', 'Golden griddled tortillas on a plate'),
+      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa', 'stock/stock-tortilla-stand.webp', 'Stack of fresh tortillas at a market stand'),
+      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal', 'stock/stock-comal.webp', 'Masa cooking in a pan over an open fire'),
     );
     foreach ($steps as $i => $step) : ?>
       <li>
-        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]'); ?>
+        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]', false, array('src' => $step[3], 'alt' => $step[4], 'stock' => true)); ?>
         <h3 class="mt-4 flex items-center gap-3 font-display text-[28px] font-extrabold uppercase">
           <span class="inline-flex size-[38px] items-center justify-center rounded-full border-2 border-comal bg-maiz text-xl"><?php echo $i + 1; ?></span>
           <?php echo esc_html($step[0]); ?>
@@ -192,7 +197,9 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
     <?php
     // TODO: [PENDIENTE foto 1 / video 11] vertical del queso estirándose.
     // Alt: "Quesabirria taco being dipped in birria consomé with melted cheese stretching"
-    teg_photo_placeholder('FOTO 11 · Queso estirándose al sacar el taco del consomé (vertical)', 'h-[420px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:h-[620px]', true);
+    teg_photo_placeholder('FOTO 11 · Queso estirándose al sacar el taco del consomé (vertical)', 'h-[420px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:h-[620px]', true, array(
+      'src' => 'stock/stock-quesabirria-vertical.webp', 'alt' => 'Crispy birria quesadilla with a cup of consomé', 'stock' => true,
+    ));
     ?>
 
     <div>
@@ -247,7 +254,9 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <section class="relative lg:h-[780px]" aria-labelledby="visit-title">
   <?php
   // TODO: [PENDIENTE foto 8] tacos-el-guero-231-broadway.webp (fachada con el letrero, de noche).
-  teg_photo_placeholder('FOTO 8 · Fachada con el letrero, de noche (a todo lo ancho)', 'h-[260px] lg:absolute lg:inset-0 lg:h-auto lg:justify-end lg:pr-36');
+  teg_photo_placeholder('FOTO 8 · Fachada con el letrero, de noche (a todo lo ancho)', 'h-[260px] lg:absolute lg:inset-0 lg:h-full', false, array(
+    'src' => 'stock/stock-dining-room.webp', 'alt' => 'Warm pendant lights in a restaurant dining room', 'stock' => true, 'position' => '50% 15%',
+  ));
   ?>
   <div class="relative mx-4 -mt-10 rounded-2xl border-[3px] border-comal bg-serrano p-7 text-masa shadow-[10px_10px_0_var(--color-comal)] lg:absolute lg:left-[max(40px,calc(50%-580px))] lg:top-[70px] lg:m-0 lg:w-[480px] lg:p-10">
     <p class="mb-3.5 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white">

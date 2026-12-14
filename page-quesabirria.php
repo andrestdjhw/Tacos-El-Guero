@@ -27,7 +27,7 @@ get_template_part('template-parts/page-hero', null, array(
     // TODO: [PENDIENTE video 11 / foto 1] quesabirria-dip.mp4 (vertical, 10–15 s) o la foto del queso estirándose.
     // El video no hace autoplay en móvil (BRIEF 11.2): usar poster + controles.
     // Alt: "Quesabirria taco being dipped in birria consomé with melted cheese stretching, Tacos El Güero Wisconsin Dells"
-    teg_photo_placeholder('VIDEO 11 · El queso estirándose al sacar el taco del consomé (vertical)', 'order-2 mx-auto h-[380px] w-full max-w-[340px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:order-1 lg:h-[660px] lg:max-w-none', true);
+    teg_photo_placeholder('VIDEO 11 · El queso estirándose al sacar el taco del consomé (vertical)', 'order-2 mx-auto h-[380px] w-full max-w-[340px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:order-1 lg:h-[660px] lg:max-w-none', true, array('src' => 'stock/stock-quesabirria-vertical.webp', 'alt' => 'Crispy birria quesadilla with a cup of consomé', 'stock' => true));
     ?>
     <div class="order-1 lg:order-2">
       <p class="eyebrow text-rosa">The one everybody films</p>
