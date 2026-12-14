@@ -1,2 +1,214 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+@source "../**/*.php";
+@source "./**/*.js";
+
+/* Paleta y tipografía de la propuesta de marca (BRIEF 8). */
+@theme {
+  --color-serrano: #204827;
+  --color-serrano-dark: #0f2a14;
+  --color-serrano-light: #61ad48;
+  --color-salsa: #d8313a;
+  --color-salsa-deep: #b8242d;
+  --color-masa: #f8efda;
+  --color-maiz: #eee31d;
+  --color-comal: #1a1919;
+  --color-canela: #ad701a;
+  --color-naranja: #e99f62;
+  --color-rosa: #f4687e;
+  --color-tinta: #4a4339;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Brandon Grotesque", "Outfit", system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --shadow-card: 0 6px 0 0 rgb(26 25 25 / 0.12);
+  --shadow-sticker: 8px 8px 0 0 var(--color-comal);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-masa text-comal font-body text-[17px] leading-[1.6] antialiased;
+  }
+  ::selection {
+    @apply bg-maiz text-comal;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-maiz);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Tipografía ---------- */
+@utility t-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Botones (BRIEF 8: rectangulares, 6px, mayúsculas, flor a la derecha) ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 font-display text-[19px] font-bold uppercase tracking-[0.06em] transition duration-150;
+  }
+  .btn:active {
+    transform: translateY(3px);
+  }
+  .btn-sm {
+    @apply px-5 py-2.5 text-[17px];
+  }
+  .btn-salsa {
+    @apply bg-salsa text-white shadow-[0_4px_0_var(--color-salsa-deep)] hover:bg-salsa-deep;
+  }
+  .btn-masa {
+    @apply bg-masa text-comal shadow-[0_4px_0_rgba(0,0,0,0.35)] hover:bg-white;
+  }
+  .btn-serrano {
+    @apply bg-serrano text-masa shadow-[0_4px_0_var(--color-serrano-dark)] hover:bg-serrano-dark;
+  }
+  .btn-line {
+    @apply border-2 border-current py-3 hover:bg-comal/5;
+  }
+  .btn-line.btn-sm {
+    @apply py-2;
+  }
+}
+
+/* ---------- Patrones de la marca ---------- */
+
+/* Borde de toldo festoneado (debajo de la navbar y arriba del footer). */
+@utility awning {
+  height: 26px;
+  background: radial-gradient(circle at 20px 0, var(--color-serrano) 19px, transparent 20px) 0 0 / 40px 26px;
+}
+
+/* Cenefa de papel picado. */
+@utility papel {
+  height: 30px;
+  background:
+    radial-gradient(circle at 15px 15px, var(--color-masa) 4px, transparent 4.5px) 0 0 / 60px 30px,
+    radial-gradient(circle at 45px 15px, var(--color-maiz) 4px, transparent 4.5px) 0 0 / 60px 30px,
+    linear-gradient(var(--color-salsa), var(--color-salsa));
+}
+
+/* Puntos sutiles del hero A. */
+@utility dots-bg {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 30px 30px, #fff 7px, transparent 7.5px) 0 0 / 60px 60px,
+      radial-gradient(circle at 0 0, #fff 3px, transparent 3.5px) 0 0 / 60px 60px;
+  }
+}
+
+/* Cenefa de talavera simple (versión CSS hasta tener el SVG del manual).
+   TODO: [PENDIENTE] reemplazar por el patrón de talavera en SVG del branding. */
+@utility talavera {
+  height: 34px;
+  background:
+    radial-gradient(circle at 17px 17px, var(--color-maiz) 3px, transparent 3.5px) 0 0 / 34px 34px,
+    radial-gradient(circle at 17px 17px, var(--color-salsa) 8px, transparent 8.5px) 0 0 / 34px 34px,
+    radial-gradient(circle at 17px 17px, var(--color-masa) 13px, transparent 13.5px) 0 0 / 34px 34px,
+    radial-gradient(circle at 0 0, var(--color-naranja) 5px, transparent 5.5px) 0 0 / 34px 34px,
+    var(--color-serrano);
+}
+
+/* Sticker de precio (Maíz Dorado, borde punteado, girado). */
+@layer components {
+  .price-sticker {
+    @apply flex flex-col items-center justify-center rounded-full bg-maiz text-comal;
+    border: 4px dashed var(--color-comal);
+    outline: 7px solid var(--color-maiz);
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+    transform: rotate(12deg);
+    transition: transform 0.2s ease;
+  }
+  .price-sticker:hover {
+    transform: rotate(15deg);
+  }
+  .sticker-tilt {
+    transition: transform 0.2s ease;
+  }
+  .sticker-tilt:hover {
+    transform: rotate(3deg);
+  }
+}
+
+/* Línea de puntos guía del menú impreso. */
+@utility leader {
+  flex: 1;
+  border-bottom: 3px dotted var(--color-comal);
+  transform: translateY(-6px);
+}
+
+/* Ticket de caja: borde dentado abajo. */
+@utility ticket-edge {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 12px;
+    background:
+      linear-gradient(-45deg, transparent 8px, #fff 0) 0 0 / 16px 12px,
+      linear-gradient(45deg, transparent 8px, #fff 0) 0 0 / 16px 12px;
+  }
+}
+
+/* Espacio de foto pendiente. */
+@layer components {
+  .ph {
+    @apply flex items-center justify-center p-5 text-center text-sm font-semibold text-[#5d5548];
+    background: repeating-linear-gradient(45deg, #cfc6b4 0 14px, #c7bea9 14px 28px);
+  }
+  .ph-dark {
+    @apply text-[#a99f8c];
+    background: repeating-linear-gradient(45deg, #2f2b26 0 14px, #27241f 14px 28px);
+  }
+}
+
+/* Contenido del header antes de que monte React: reserva el alto (evita CLS). */
+#teg-header:empty {
+  min-height: 96px;
+  background: var(--color-serrano);
+}
+@media (min-width: 1024px) {
+  #teg-header:empty {
+    min-height: 168px;
+  }
+}
+
+/* El aviso de reCAPTCHA va como texto junto al formulario (permitido por Google). */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

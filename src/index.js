@@ -1,10 +1,91 @@
-import Person from "./scripts/Person"
-import ExampleReactComponent from "./scripts/ExampleReactComponent"
 import React from "react"
 import ReactDOM from "react-dom/client"
+import Header from "./components/Header"
+import Footer from "./components/Footer"
+import Chatbot from "./components/Chatbot"
+import TacoBuilder from "./components/TacoBuilder"
+import ContactForm from "./components/ContactForm"
+import CookieConsent from "./components/CookieConsent"
+import { track, hoursToday, todayIndex } from "./lib/teg"
 
-const person1 = new Person("Brad")
-if (document.querySelector("#render-react-example-here")) {
-  const root = ReactDOM.createRoot(document.querySelector("#render-react-example-here"))
-  root.render(<ExampleReactComponent />)
+/** Monta un componente de React en el elemento indicado, si existe en la página. */
+function mount(selector, render) {
+  const container = document.querySelector(selector)
+  if (container) {
+    ReactDOM.createRoot(container).render(render(container))
+  }
+}
+
+mount("#teg-header", () => <Header />)
+mount("#teg-footer", () => <Footer />)
+mount("#teg-chatbot", () => <Chatbot />)
+mount("#teg-cookies", () => <CookieConsent />)
+mount("#teg-taco-builder", el => (
+  <TacoBuilder
+    location={el.dataset.location}
+    buttonLabel={el.dataset.button || undefined}
+    compact={el.dataset.compact === "true"}
+    photo={el.dataset.photo ? document.querySelector(el.dataset.photo) : null}
+  />
+))
+
+mount("#teg-contact-form", el => <ContactForm formId={el.dataset.form} />)
+
+/* ---------- Links de las plantillas PHP ---------- */
+
+// Eventos de GA4: <a data-track="order_click" data-location="home_hero" data-item="...">
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-track]")
+  if (!el) return
+  const params = { button_location: el.dataset.location || "" }
+  if (el.dataset.item) params.item_name = el.dataset.item
+  track(el.dataset.track, params)
+})
+
+// En móvil los links externos abren en la misma pestaña (BRIEF 4.0).
+if (window.matchMedia("(max-width: 767px)").matches) {
+  document.querySelectorAll("a[data-external]").forEach(a => {
+    a.removeAttribute("target")
+  })
+}
+
+// Horario de hoy calculado en el navegador (la página puede venir de caché).
+const today = hoursToday()
+if (today) {
+  document.querySelectorAll("[data-hours-today]").forEach(el => {
+    el.textContent = today
+  })
+}
+
+// Horario por día (Visit): resalta el día de hoy.
+document.querySelectorAll("[data-day]").forEach(el => {
+  if (Number(el.dataset.day) === todayIndex()) el.dataset.today = "true"
+})
+
+// Chips de categorías (Menu): marca la sección visible.
+const spy = document.querySelector("[data-scrollspy]")
+if (spy && "IntersectionObserver" in window) {
+  const links = [...spy.querySelectorAll('a[href^="#"]')]
+  const setActive = id => {
+    links.forEach(a => {
+      const active = a.getAttribute("href") === `#${id}`
+      a.dataset.active = String(active)
+      if (active) {
+        a.setAttribute("aria-current", "true")
+        a.scrollIntoView({ block: "nearest", inline: "nearest" })
+      } else {
+        a.removeAttribute("aria-current")
+      }
+    })
+  }
+  const ids = new Set(links.map(a => a.getAttribute("href").slice(1)))
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && ids.has(entry.target.id)) setActive(entry.target.id)
+      })
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  )
+  document.querySelectorAll("[data-spy-section]").forEach(section => observer.observe(section))
 }
