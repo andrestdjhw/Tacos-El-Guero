@@ -8,6 +8,7 @@ require_once get_theme_file_path('/inc/seo.php');
 require_once get_theme_file_path('/inc/setup.php');
 require_once get_theme_file_path('/inc/forms.php');
 require_once get_theme_file_path('/inc/tracking.php');
+require_once get_theme_file_path('/inc/reviews.php');
 
 function tacos_el_guero_load_assets() {
   $asset = include get_theme_file_path('/build/index.asset.php');
@@ -85,6 +86,13 @@ function tacos_el_guero_js_data() {
     ),
     'forms'     => teg_forms_js_data(),
   );
+}
+
+/**
+ * Intro de bienvenida (template-parts/intro.php). Fuera de Privacy, Terms, Thank you y 404.
+ */
+function teg_intro_enabled() {
+  return !is_404() && !is_page(array('privacy-policy', 'privacy', 'terms', 'terms-of-service', 'thank-you'));
 }
 
 function tacos_el_guero_add_support() {

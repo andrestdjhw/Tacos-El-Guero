@@ -19,7 +19,9 @@ function answers() {
     },
     hours: {
       label: "Hours",
-      text: `Today we're open ${hoursToday()}. Full hours: ${hoursShort()}.`
+      text: hoursToday()
+        ? `Today we're open ${hoursToday()}. Full hours: ${hoursShort()}.`
+        : `We're closed today. We open ${nextOpen()}. Full hours: ${hoursShort()}.`
     },
     directions: {
       label: "Directions",
@@ -51,6 +53,11 @@ const KEYWORDS = [
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
+
+  // La tarjeta flotante del header se esconde mientras el chat está abierto.
+  useEffect(() => {
+    document.dispatchEvent(new CustomEvent("teg:chat", { detail: { open } }))
+  }, [open])
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState("")
   const listRef = useRef(null)

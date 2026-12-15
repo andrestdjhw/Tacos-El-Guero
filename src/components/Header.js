@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { TEG, link, externalProps, track, hoursToday } from "../lib/teg"
-import { CloseIcon, Flor, MenuIcon, SocialLinks } from "./Icons"
+import { ClockIcon, CloseIcon, FacebookIcon, Flor, InstagramIcon, MenuIcon, PhoneIcon, PinIcon, SocialLinks, TikTokIcon } from "./Icons"
 import OrderModal from "./OrderModal"
 
 /**
@@ -96,6 +96,8 @@ export default function Header() {
       </nav>
       <div className="awning" aria-hidden="true" />
 
+      <TopBarFloat visible={scrolled} />
+
       {menuOpen && <MobileMenu onClose={closeMenu} onOrder={menuToOrder} />}
       {orderOpen && <OrderModal onClose={closeOrder} />}
     </>
@@ -137,6 +139,88 @@ function TopBar() {
         <SocialLinks social={TEG.social} />
       </div>
     </div>
+  )
+}
+
+/**
+ * Lo mismo que la barra superior, compacto: una columna de íconos arriba del
+ * botón del chatbot; cada uno despliega su texto hacia la izquierda al pasar
+ * el mouse o con el teclado. Solo escritorio (la barra superior no existe en
+ * móvil). Aparece cuando la barra se va con el scroll y se esconde mientras el
+ * chat está abierto.
+ */
+function TopBarFloat({ visible }) {
+  const [chatOpen, setChatOpen] = useState(false)
+  const today = hoursToday()
+
+  useEffect(() => {
+    const onChat = e => setChatOpen(Boolean(e.detail?.open))
+    document.addEventListener("teg:chat", onChat)
+    return () => document.removeEventListener("teg:chat", onChat)
+  }, [])
+
+  const show = visible && !chatOpen
+  const social = [
+    { key: "facebook", label: "Facebook", Icon: FacebookIcon },
+    { key: "instagram", label: "Instagram", Icon: InstagramIcon },
+    { key: "tiktok", label: "TikTok", Icon: TikTokIcon },
+  ].filter(item => TEG.social?.[item.key])
+
+  return (
+    <aside
+      aria-label="Hours and location"
+      aria-hidden={!show}
+      inert={show ? undefined : ""}
+      className={`fixed bottom-[104px] right-[34px] z-40 hidden flex-col items-end gap-2.5 font-display text-sm font-semibold uppercase tracking-[0.1em] transition duration-200 lg:flex ${
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      {today && (
+        <FloatItem as="p" tabIndex={0} icon={<ClockIcon className="size-5 text-serrano-light" />} label={`Open today · ${today}`} />
+      )}
+      <FloatItem
+        href={link("maps")}
+        {...externalProps()}
+        onClick={() => track("directions_click", { button_location: "top_bar_float" })}
+        icon={<PinIcon className="size-5 text-maiz" />}
+        label="231 Broadway, Wisconsin Dells"
+      />
+      <FloatItem
+        href={`tel:${TEG.phoneTel}`}
+        onClick={() => track("phone_click", { button_location: "top_bar_float" })}
+        icon={<PhoneIcon className="size-5 text-maiz" />}
+        label={TEG.phone}
+      />
+      {social.map(({ key, label, Icon }) => (
+        <FloatItem
+          key={key}
+          href={TEG.social[key]}
+          target="_blank"
+          rel="noopener"
+          icon={<Icon className="size-[18px]" />}
+          label={label}
+          srLabel={`Tacos El Güero on ${label}`}
+        />
+      ))}
+    </aside>
+  )
+}
+
+/** Ícono redondo que despliega su texto hacia la izquierda (hover / foco). */
+function FloatItem({ as: Tag = "a", icon, label, srLabel, ...props }) {
+  return (
+    <Tag
+      {...props}
+      aria-label={srLabel}
+      className="group flex h-12 flex-row-reverse items-center rounded-full border-[3px] border-comal bg-comal text-masa shadow-[3px_3px_0_var(--color-salsa)] outline-offset-4 transition-colors hover:text-maiz focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-maiz"
+    >
+      <span className="flex size-[42px] shrink-0 items-center justify-center" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:max-w-[320px] group-hover:pl-4 group-hover:opacity-100 group-focus-visible:max-w-[320px] group-focus-visible:pl-4 group-focus-visible:opacity-100">
+        {label}
+      </span>
+    </Tag>
   )
 }
 

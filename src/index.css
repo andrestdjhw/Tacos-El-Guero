@@ -59,31 +59,145 @@
   text-transform: uppercase;
 }
 
-/* ---------- Botones (BRIEF 8: rectangulares, 6px, mayúsculas, flor a la derecha) ---------- */
+/* ---------- Botones ----------
+ * From Uiverse.io by augustin_4687 - https://uiverse.io/augustin_4687/modern-husky-6
+ * MIT License, Copyright (c) augustin_4687 (Augustin Hiebel)
+ *
+ * Adaptado a un solo elemento (.btn) para no cambiar el HTML de PHP ni de React:
+ * el aro oscuro de 1px y el relieve van en box-shadow, el borde claro es el border,
+ * los puntos animados son ::before (detrás del texto gracias a isolation) y el
+ * "hundir" del texto al hacer clic se hace moviendo el padding. Colores de la marca
+ * por variante (--btn-fill / --btn-text); tipografía de la marca en lugar de Rubik.
+ */
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-md px-6 py-3.5 font-display text-[19px] font-bold uppercase tracking-[0.06em] transition duration-150;
+    --btn-dark: var(--color-comal);
+    --btn-light: #fafaf9;
+    --btn-fill: var(--color-maiz);
+    --btn-text: var(--color-comal);
+    --btn-py: 0.875rem;
+    @apply inline-flex items-center justify-center gap-2.5 px-6 font-display text-[19px] font-bold uppercase tracking-[0.06em];
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
+    line-height: 1;
+    text-align: center;
+    padding-block: var(--btn-py);
+    border: 2px solid rgb(255 255 255 / 0.3);
+    border-radius: 9999px;
+    background-color: var(--btn-fill);
+    color: var(--btn-text);
+    outline: 2px solid transparent;
+    outline-offset: 6px;
+    transform: translate(-4px, -4px);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+    box-shadow:
+      0 0 0 1px var(--btn-dark),
+      0.5px 0.5px 0 1px var(--btn-dark),
+      1px 1px 0 1px var(--btn-dark),
+      1.5px 1.5px 0 1px var(--btn-dark),
+      2px 2px 0 1px var(--btn-dark),
+      2.5px 2.5px 0 1px var(--btn-dark),
+      3px 3px 0 1px var(--btn-dark),
+      0 0 0 3px var(--btn-light),
+      0.5px 0.5px 0 3px var(--btn-light),
+      1px 1px 0 3px var(--btn-light),
+      1.5px 1.5px 0 3px var(--btn-light),
+      2px 2px 0 3px var(--btn-light),
+      2.5px 2.5px 0 3px var(--btn-light),
+      3px 3px 0 3px var(--btn-light),
+      3.5px 3.5px 0 3px var(--btn-light),
+      4px 4px 0 3px var(--btn-light);
+  }
+  .btn > * {
+    filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 0.25));
+  }
+  /* Puntos animados sobre el relleno (detrás del texto). */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0.5;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgb(255 255 255 / 80%) 20%, transparent 20%),
+      radial-gradient(rgb(255 255 255 / 100%) 20%, transparent 20%);
+    background-position:
+      0 0,
+      4px 4px;
+    background-size: 8px 8px;
+    mix-blend-mode: hard-light;
+    animation: teg-btn-dots 0.5s infinite linear;
+  }
+  .btn:hover {
+    transform: translate(0, 0);
+    box-shadow:
+      0 0 0 1px var(--btn-dark),
+      0 0 0 3px var(--btn-light);
+  }
+  .btn:active,
+  .btn:focus-visible {
+    outline-color: var(--color-maiz);
+  }
+  .btn:focus-visible {
+    outline-style: dashed;
   }
   .btn:active {
-    transform: translateY(3px);
+    padding-block: calc(var(--btn-py) + 2px) calc(var(--btn-py) - 2px);
   }
   .btn-sm {
-    @apply px-5 py-2.5 text-[17px];
+    --btn-py: 0.625rem;
+    @apply px-5 text-[17px];
   }
   .btn-salsa {
-    @apply bg-salsa text-white shadow-[0_4px_0_var(--color-salsa-deep)] hover:bg-salsa-deep;
+    --btn-fill: var(--color-salsa);
+    --btn-text: #fff;
   }
   .btn-masa {
-    @apply bg-masa text-comal shadow-[0_4px_0_rgba(0,0,0,0.35)] hover:bg-white;
+    --btn-fill: var(--color-masa);
+    --btn-text: var(--color-comal);
   }
   .btn-serrano {
-    @apply bg-serrano text-masa shadow-[0_4px_0_var(--color-serrano-dark)] hover:bg-serrano-dark;
+    --btn-fill: var(--color-serrano);
+    --btn-text: var(--color-masa);
   }
+  /* Secundario: misma forma y relieve, sin relleno ni puntos; toma el color del texto. */
   .btn-line {
-    @apply border-2 border-current py-3 hover:bg-comal/5;
+    --btn-fill: transparent;
+    --btn-text: currentColor;
+    --btn-dark: currentColor;
+    border-color: currentColor;
   }
-  .btn-line.btn-sm {
-    @apply py-2;
+  .btn-line::before {
+    content: none;
+  }
+  /* Estado inactivo (Sold out): plano, sin relieve ni animación. */
+  .btn-off,
+  .btn-off:hover {
+    --btn-fill: rgb(26 25 25 / 0.1);
+    --btn-text: var(--color-tinta);
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-off::before {
+    content: none;
+  }
+}
+
+@keyframes teg-btn-dots {
+  0% {
+    background-position:
+      0 0,
+      4px 4px;
+  }
+  100% {
+    background-position:
+      8px 0,
+      12px 4px;
   }
 }
 
@@ -201,6 +315,255 @@
 /* El aviso de reCAPTCHA va como texto junto al formulario (permitido por Google). */
 .grecaptcha-badge {
   visibility: hidden;
+}
+
+/* ---------- Reseñas de Google (Trustindex) como tickets de la caja (BRIEF 4.1) ----------
+   Fuera de @layer a propósito: el CSS del plugin no tiene capa y le ganaría a cualquier
+   regla dentro de una. Fondo blanco, Courier, borde dentado abajo y un poco girados. */
+/* El plugin pone "font-family: inherit !important" a todo lo de adentro: la letra va en la raíz. */
+.teg-reviews .ti-widget.ti-goog {
+  --ticket-font: "Courier New", Courier, ui-monospace, monospace;
+  font-family: var(--ticket-font);
+}
+.teg-reviews .ti-widget.ti-goog .ti-widget-container {
+  color: var(--color-comal);
+  margin-bottom: 0;
+}
+.teg-reviews .ti-widget.ti-goog .ti-reviews-container-wrapper {
+  padding: 18px 0 40px; /* aire para el giro, la sombra y los dientes */
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-item {
+  padding: 0 22px;
+}
+/* Con 1 o 2 reseñas el plugin estira los tickets a todo el ancho: se limitan a ~380px cada uno. */
+.teg-reviews .ti-widget.ti-goog .ti-col-1 {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.teg-reviews .ti-widget.ti-goog .ti-col-2 {
+  max-width: 840px;
+  margin-inline: auto;
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-item > .ti-inner {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 22px 24px 26px !important;
+  background: #fff;
+  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.12)); /* corta: el contenedor del plugin recorta lo que sobresale */
+  rotate: -2.5deg;
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-item:nth-child(3n + 2) > .ti-inner {
+  rotate: 1.5deg;
+  translate: 0 14px;
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-item:nth-child(3n) > .ti-inner {
+  rotate: -1deg;
+}
+/* Encabezado del ticket */
+.teg-reviews .ti-widget.ti-goog .ti-review-item > .ti-inner::before {
+  content: "TACOS EL GÜERO\A 231 BROADWAY";
+  display: block;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed #999;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: pre;
+}
+/* Borde dentado (mismo dibujo que la utilidad ticket-edge) */
+.teg-reviews .ti-widget.ti-goog .ti-review-item > .ti-inner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 12px;
+  background:
+    linear-gradient(-45deg, transparent 8px, #fff 0) 0 0 / 16px 12px,
+    linear-gradient(45deg, transparent 8px, #fff 0) 0 0 / 16px 12px;
+}
+.teg-reviews .ti-widget.ti-goog .ti-widget-container .ti-name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-comal);
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-header .ti-profile-img {
+  margin: 0 0 8px !important; /* el diseño del plugin la sube sobre el borde y tapaba el encabezado */
+}
+.teg-reviews .ti-widget.ti-goog .ti-profile-img img {
+  filter: grayscale(1) contrast(1.1);
+}
+/* Reseñas agregadas a mano (config reviews_extra, avatar en assets/img/reviews/): no las descargó
+   Trustindex, así que no llevan su palomita de "verificada". */
+.teg-reviews .ti-widget.ti-goog .ti-review-item:has(.ti-profile-img img[src*="/assets/img/reviews/"]) .ti-verified-review {
+  display: none !important;
+}
+.teg-reviews .ti-widget.ti-goog.ti-custom-stars .ti-star.f {
+  background-color: var(--color-salsa) !important;
+}
+.teg-reviews .ti-widget.ti-goog.ti-custom-stars .ti-star.e {
+  background-color: rgb(26 25 25 / 0.18) !important;
+}
+.teg-reviews .ti-widget.ti-goog .ti-review-content {
+  font-size: 15px;
+  color: var(--color-comal);
+}
+.teg-reviews .ti-widget.ti-goog .ti-read-more span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-salsa-deep);
+  opacity: 1;
+  text-transform: uppercase;
+}
+.teg-reviews .ti-widget.ti-goog .ti-read-more::after {
+  background: rgb(26 25 25 / 0.12);
+}
+/* Flechas: círculos de la marca */
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev {
+  width: 44px;
+  height: 44px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  outline: 3px solid var(--color-comal);
+  background-color: var(--color-masa);
+  box-shadow: 3px 3px 0 var(--color-salsa);
+}
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev {
+  left: -6px;
+}
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next {
+  right: -6px;
+}
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next::before,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev::before {
+  border-color: var(--color-comal);
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+}
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next:hover,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next:focus-visible,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev:hover,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev:focus-visible {
+  background-color: var(--color-salsa) !important;
+  outline-color: var(--color-comal) !important;
+}
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-next:focus-visible,
+.teg-reviews .ti-widget.ti-goog .ti-controls .ti-prev:focus-visible {
+  box-shadow: 0 0 0 6px var(--color-maiz);
+}
+
+/* ---------- Intro de bienvenida (template-parts/intro.php) ----------
+   0.1–1.2s  el copy entra línea por línea y se dibuja la raya
+   1.5s      el texto sale hacia arriba
+   1.7–2.5s  el panel se levanta como toldo y el hero entra escalonado */
+.teg-intro {
+  display: none;
+}
+html.teg-intro-on {
+  overflow: hidden;
+}
+html.teg-intro-on .teg-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-serrano);
+  color: var(--color-masa);
+  animation: teg-intro-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.7s forwards;
+}
+.teg-intro-awning {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+.teg-intro-text {
+  text-align: center;
+  animation: teg-intro-exit 0.45s cubic-bezier(0.5, 0, 0.75, 0) 1.5s forwards;
+}
+.teg-intro-eyebrow,
+.teg-intro-line {
+  overflow: hidden;
+}
+.teg-intro-eyebrow span,
+.teg-intro-line span {
+  display: block;
+  transform: translateY(110%);
+  animation: teg-intro-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.teg-intro-eyebrow {
+  margin-bottom: 22px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-maiz);
+}
+.teg-intro-eyebrow span {
+  animation-delay: 0.1s;
+}
+.teg-intro-line {
+  font-family: var(--font-display);
+  font-size: clamp(76px, 8.4vw, 140px);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.teg-intro-line span {
+  animation-delay: 0.22s;
+}
+.teg-intro-accent span {
+  animation-delay: 0.36s;
+  color: var(--color-maiz);
+}
+.teg-intro-rule {
+  display: block;
+  width: 140px;
+  height: 4px;
+  margin: 30px auto 0;
+  border-radius: 2px;
+  background: var(--color-salsa);
+  transform: scaleX(0);
+  animation: teg-intro-rule 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s forwards;
+}
+/* Saltar con clic, tecla o rueda */
+html.teg-intro-skip .teg-intro {
+  animation: teg-intro-fade 0.3s ease-out forwards;
+}
+
+/* El hero entra cuando se levanta el panel (solo si la intro corrió). */
+html.teg-intro-played [data-intro] {
+  animation: teg-intro-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(1.95s + var(--i, 0) * 90ms);
+}
+html.teg-intro-skip [data-intro] {
+  animation-delay: calc(0.15s + var(--i, 0) * 90ms);
+}
+
+@keyframes teg-intro-in {
+  to { transform: translateY(0); }
+}
+@keyframes teg-intro-rule {
+  to { transform: scaleX(1); }
+}
+@keyframes teg-intro-exit {
+  to { transform: translateY(-48px); opacity: 0; }
+}
+@keyframes teg-intro-lift {
+  to { transform: translateY(calc(-100% - 26px)); visibility: hidden; }
+}
+@keyframes teg-intro-fade {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes teg-intro-rise {
+  from { transform: translateY(36px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

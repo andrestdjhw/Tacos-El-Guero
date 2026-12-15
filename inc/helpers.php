@@ -151,9 +151,28 @@ function teg_can_see_notes() {
  * Espacio de foto pendiente (rayado). La etiqueta solo la ven los editores.
  * BRIEF 7: nada de stock ni IA hasta que lleguen las fotos reales.
  */
+/**
+ * Espacio de foto. $photo admite:
+ *   media    nombre del archivo en la biblioteca de medios, sin extensión (ej. 'stock-corn-masa')
+ *   src      archivo del tema (assets/img), se usa si no hay media
+ *   video    archivo del tema (assets/video) + poster (assets/img)
+ *   alt, stock (bool), position (object-position), sizes (atributo sizes), eager (bool)
+ * Si no hay nada, queda el placeholder rayado.
+ */
 function teg_photo_placeholder($label, $classes = '', $dark = false, $photo = array()) {
+  if (!empty($photo['stock'])) {
+    echo '<!-- TODO: foto de stock temporal. Reemplazar por: ' . esc_html($label) . ' -->';
+  }
+  if (!empty($photo['video'])) {
+    teg_video($photo, $classes);
+    return;
+  }
+  if (!empty($photo['media']) && teg_media_id($photo['media'])) {
+    echo teg_media_img($photo['media'], $photo['alt'] ?? '', $classes, $photo);
+    return;
+  }
   if (!empty($photo['src'])) {
-    teg_photo($photo['src'], $photo['alt'] ?? '', $classes, !empty($photo['stock']), $label, $photo['position'] ?? '');
+    teg_photo($photo['src'], $photo['alt'] ?? '', $classes, $photo['position'] ?? '');
     return;
   }
   $variant = $dark ? 'ph ph-dark' : 'ph';
@@ -165,14 +184,8 @@ function teg_photo_placeholder($label, $classes = '', $dark = false, $photo = ar
   echo '</div>';
 }
 
-/**
- * Foto en el lugar de un placeholder. $file es relativo a assets/img.
- * Si es stock (temporal) deja el TODO con la foto que debe ir ahí.
- */
-function teg_photo($file, $alt, $classes = '', $stock = false, $label = '', $position = '') {
-  if ($stock) {
-    echo '<!-- TODO: foto de stock temporal (' . esc_html($file) . '). Reemplazar por: ' . esc_html($label) . ' -->';
-  }
+/** Foto del tema (assets/img). */
+function teg_photo($file, $alt, $classes = '', $position = '') {
   $size = wp_getimagesize(get_theme_file_path('/assets/img/' . $file)) ?: array(800, 600);
   printf(
     '<img class="%s" src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"%s>',
@@ -182,6 +195,74 @@ function teg_photo($file, $alt, $classes = '', $stock = false, $label = '', $pos
     (int) $size[0],
     (int) $size[1],
     $position ? ' style="object-position:' . esc_attr($position) . '"' : ''
+  );
+}
+
+/**
+ * ID de un adjunto de la biblioteca de medios por su nombre de archivo
+ * (sin extensión ni "-scaled"): 'stock-corn-masa' → 44. Una sola consulta por página.
+ */
+function teg_media_id($name) {
+  static $map = null;
+  if ($map === null) {
+    $map = wp_cache_get('teg_media_map', 'teg');
+    if ($map === false) {
+      global $wpdb;
+      $rows = $wpdb->get_results(
+        "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' ORDER BY post_id ASC"
+      );
+      $map = array();
+      foreach ($rows as $row) {
+        $base = preg_replace('/(-scaled)?\.[a-z0-9]+$/i', '', wp_basename($row->meta_value));
+        $map[$base] = (int) $row->post_id;
+      }
+      wp_cache_set('teg_media_map', $map, 'teg', HOUR_IN_SECONDS);
+    }
+  }
+  return $map[$name] ?? 0;
+}
+
+/** Al subir o borrar medios se vuelve a armar el mapa. */
+function teg_flush_media_map() {
+  wp_cache_delete('teg_media_map', 'teg');
+}
+add_action('add_attachment', 'teg_flush_media_map');
+add_action('delete_attachment', 'teg_flush_media_map');
+
+/** <img> de la biblioteca de medios con srcset (WordPress elige el tamaño). */
+function teg_media_img($name, $alt, $classes = '', $opts = array()) {
+  $id = teg_media_id($name);
+  if (!$id) {
+    return '';
+  }
+  $attrs = array(
+    'class'    => trim('block w-full object-cover ' . $classes),
+    'alt'      => $alt,
+    'loading'  => empty($opts['eager']) ? 'lazy' : 'eager',
+    'decoding' => 'async',
+    'sizes'    => $opts['sizes'] ?? '(min-width: 1024px) 600px, 100vw',
+  );
+  if (!empty($opts['eager'])) {
+    $attrs['fetchpriority'] = 'high';
+  }
+  if (!empty($opts['position'])) {
+    $attrs['style'] = 'object-position:' . $opts['position'];
+  }
+  return wp_get_attachment_image($id, $opts['size'] ?? '2048x2048', false, $attrs);
+}
+
+/**
+ * Video corto en bucle, sin sonido (assets/video). Con "reducir movimiento"
+ * activado se queda quieto en el póster.
+ */
+function teg_video($opts, $classes = '') {
+  printf(
+    '<video class="%s" autoplay muted loop playsinline preload="metadata" poster="%s" aria-label="%s" data-teg-video%s><source src="%s" type="video/mp4"></video>',
+    esc_attr(trim('block w-full object-cover ' . $classes)),
+    esc_url(teg_img($opts['poster'])),
+    esc_attr($opts['alt'] ?? ''),
+    !empty($opts['position']) ? ' style="object-position:' . esc_attr($opts['position']) . '"' : '',
+    esc_url(get_theme_file_uri('/assets/video/' . $opts['video']))
   );
 }
 

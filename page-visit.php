@@ -7,7 +7,7 @@ get_header();
 
 $maps_attrs = teg_track_attrs('directions_click', 'visit_page');
 
-// Horario completo por día, de lunes a domingo. TODO: [CONFIRMAR horario por temporada]
+// Horario por día, de lunes a domingo; los días cerrados no aparecen.
 $day_names = array(1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 0 => 'Sunday');
 $by_day    = array();
 foreach ($day_names as $index => $name) {
@@ -26,9 +26,9 @@ get_template_part('template-parts/page-hero', null, array(
   'intro'     => 'Tacos El Güero is at 231 Broadway in downtown Wisconsin Dells, WI 53965. Walk in and order at the counter, or order ahead on Toast and pick up.',
   // TODO: [PENDIENTE foto 8] tacos-el-guero-231-broadway.webp (fachada con el letrero, de día).
   'photo'     => 'FOTO 8 · Fachada con el letrero, de día',
-  'photo_src' => array('src' => 'stock/stock-patio.webp', 'alt' => 'Restaurant patio with string lights at dusk', 'stock' => true),
+  'photo_src' => array('media' => 'stock-taqueria-counter', 'alt' => 'Cook working at a taqueria counter with fresh toppings', 'stock' => true, 'position' => '50% 40%'),
   'photo_alt' => 'Tacos El Güero storefront and sign at 231 Broadway in downtown Wisconsin Dells',
-  'actions'   => '<a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="' . esc_url(teg_link('maps')) . '"' . $maps_attrs . '>Get Directions ' . teg_flor() . '</a>'
+  'actions'   => '<a class="btn btn-masa" href="' . esc_url(teg_link('maps')) . '"' . $maps_attrs . '>Get Directions ' . teg_flor() . '</a>'
     . '<a class="btn btn-serrano" href="' . esc_url(teg_link('order', 'visit_page')) . '"' . teg_track_attrs('order_click', 'visit_page') . '>Order Ahead</a>',
 ));
 ?>
@@ -36,7 +36,7 @@ get_template_part('template-parts/page-hero', null, array(
 <!-- ============ DATOS + MAPA ============ -->
 <section class="mx-auto grid max-w-[1240px] gap-8 px-5 py-16 lg:grid-cols-[480px_1fr] lg:gap-10 lg:px-10 lg:py-[90px]" aria-label="Address and hours">
   <div class="rounded-2xl border-[3px] border-comal bg-serrano p-7 text-masa shadow-[10px_10px_0_var(--color-comal)] lg:p-10">
-    <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white">
+    <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white data-[closed]:hidden" data-open-today<?php echo teg_hours_today() ? '' : ' data-closed'; ?>>
       <span class="size-2 rounded-full bg-white" aria-hidden="true"></span>
       OPEN TODAY · <span data-hours-today><?php echo esc_html(teg_hours_today()); ?></span>
     </p>

@@ -25,12 +25,12 @@ function teg_config() {
     'founded'   => '2025',
     'timezone'  => 'America/Chicago',
 
-    // Horario de Toast al 9 dic 2026. [CONFIRMAR por temporada]
-    // Días: 0 = domingo ... 6 = sábado. Formato 24 h.
+    // Horario confirmado por el cliente el 15 dic 2026: solo viernes, sábado y domingo.
+    // Los días que no aparecen se tratan como cerrados (no se muestra "Open today").
+    // Días: 0 = domingo ... 6 = sábado. Formato 24 h. El orden es el que se muestra.
     'hours' => array(
+      array('days' => array(5, 6), 'open' => '10:00', 'close' => '22:00', 'label' => 'Friday – Saturday'),
       array('days' => array(0), 'open' => '10:00', 'close' => '21:00', 'label' => 'Sunday'),
-      array('days' => array(1, 2, 3, 4), 'open' => '11:00', 'close' => '21:00', 'label' => 'Monday – Thursday'),
-      array('days' => array(5, 6), 'open' => '11:00', 'close' => '22:00', 'label' => 'Friday – Saturday'),
     ),
 
     'links' => array(
@@ -44,7 +44,7 @@ function teg_config() {
       // TODO: cambiar por el link "Compartir" del GBP cuando lo tengamos.
       'maps'       => 'https://www.google.com/maps/search/?api=1&query=Tacos+El+G%C3%BCero+231+Broadway+Wisconsin+Dells+WI+53965',
       // TODO: [PENDIENTE: link directo de reseña del GBP]. Vacío = el botón no se muestra.
-      'review'     => '',
+      'review'     => 'https://search.google.com/local/writereview?placeid=ChIJh4qL3ZRHB4gRTgFf7WYI6H0', // Place ID del GBP (231 Broadway), el mismo que usa Trustindex
       'agency'     => 'https://828marketingsolutions.com',
     ),
 
@@ -66,8 +66,21 @@ function teg_config() {
       'groups'      => false, // Página Groups y respuesta del chatbot
     ),
 
-    // TODO: [PENDIENTE] shortcode del widget de reseñas (Trustindex) conectado al GBP.
-    'reviews_shortcode' => '',
+    // Widget de reseñas de Google (plugin Trustindex, conectado al GBP de 231 Broadway; se configura en wp-admin › Trustindex).
+    'reviews_shortcode' => '[trustindex no-registration=google]',
+
+    // Reseñas reales de Google más antiguas que el plugin gratuito no descarga (solo baja las 10 recientes).
+    // Copiadas palabra por palabra de Google Maps; nunca escribir ni editar el texto. Las agrega inc/reviews.php.
+    'reviews_extra' => array(
+      array(
+        'id'     => 'teg-manual-jackline-carrera', // id propio: el plugin no lo borra ni lo duplica
+        'user'   => 'Jackline Carrera',
+        'photo'  => 'reviews/avatar-j.svg',          // Google solo muestra la inicial
+        'rating' => 5,
+        'date'   => '2026-09-15',                    // "3 months ago" al 15 dic 2026
+        'text'   => 'High Recommended Tacos El Guero I came try for the first time the Specialty Fries & Tacos They Are Really Good Fresh Meat & The Horchata Water Really Good Really Good Flavor ! On the other side they have a mini station which you can add extra sauces, cilantro, and onions on your food which if perfect 👌 Finally Found A Really Good Mexican Restaurant In The Dells!',
+      ),
+    ),
 
     // Medición (BRIEF 9). TODO: [PENDIENTE: IDs de Carlos]. Vacíos = no se carga nada.
     'tracking' => array(

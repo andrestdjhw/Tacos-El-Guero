@@ -15,7 +15,7 @@ get_template_part('template-parts/page-hero', null, array(
   'title'   => 'Quesabirria in Wisconsin Dells',
   'crumb'   => 'Quesabirria',
   'intro'   => 'Tacos El Güero makes quesabirria tacos with slow-braised beef birria and melted cheese, crisped on the griddle and served with a cup of consomé for dipping. Find us at 231 Broadway.',
-  'actions' => $order_btn('btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]'),
+  'actions' => $order_btn('btn btn-masa'),
 ));
 ?>
 
@@ -27,7 +27,7 @@ get_template_part('template-parts/page-hero', null, array(
     // TODO: [PENDIENTE video 11 / foto 1] quesabirria-dip.mp4 (vertical, 10–15 s) o la foto del queso estirándose.
     // El video no hace autoplay en móvil (BRIEF 11.2): usar poster + controles.
     // Alt: "Quesabirria taco being dipped in birria consomé with melted cheese stretching, Tacos El Güero Wisconsin Dells"
-    teg_photo_placeholder('VIDEO 11 · El queso estirándose al sacar el taco del consomé (vertical)', 'order-2 mx-auto h-[380px] w-full max-w-[340px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:order-1 lg:h-[660px] lg:max-w-none', true, array('src' => 'stock/stock-quesabirria-vertical.webp', 'alt' => 'Crispy birria quesadilla with a cup of consomé', 'stock' => true));
+    teg_photo_placeholder('VIDEO 11 · El queso estirándose al sacar el taco del consomé (vertical)', 'order-2 mx-auto h-[380px] w-full max-w-[340px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:order-1 lg:h-[660px] lg:max-w-none', true, array('video' => 'quesabirria-dip.mp4', 'poster' => 'stock/quesabirria-dip-poster.webp', 'alt' => 'Crispy birria taco dipped in consomé, dripping as it is lifted', 'stock' => true));
     ?>
     <div class="order-1 lg:order-2">
       <p class="eyebrow text-rosa">The one everybody films</p>

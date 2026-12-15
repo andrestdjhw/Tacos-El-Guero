@@ -51,11 +51,10 @@ function teg_nav() {
  * Preguntas frecuentes. Las que no tienen respuesta confirmada no se publican.
  */
 function teg_faqs() {
-  $hours = 'Sunday 10 AM–9 PM, Monday to Thursday 11 AM–9 PM, and Friday and Saturday 11 AM–10 PM.';
+  $hours = 'Friday and Saturday 10 AM–10 PM, and Sunday 10 AM–9 PM.'; // igual que inc/config.php
 
   $faqs = array(
     'where'      => array('q' => 'Where is Tacos El Güero?', 'a' => 'At 231 Broadway in downtown Wisconsin Dells, WI 53965.'),
-    // TODO: [CONFIRMAR horario por temporada]
     'hours'      => array('q' => 'What are your hours?', 'a' => $hours),
     'order'      => array('q' => 'Can I order ahead?', 'a' => 'Yes. Order online through Toast and pick up at the counter.'),
     'tortillas'  => array('q' => 'Are your tortillas really homemade?', 'a' => 'Yes. Our corn tortillas are made fresh every day in our kitchen.'),

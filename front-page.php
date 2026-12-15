@@ -14,29 +14,32 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <section class="dots-bg relative -mt-[26px] overflow-hidden bg-salsa pt-[26px] text-white">
   <div class="relative mx-auto grid max-w-[1240px] items-center gap-5 px-5 pt-8 lg:min-h-[660px] lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pt-0">
     <div class="relative z-10">
-      <p class="eyebrow text-maiz">231 Broadway · Wisconsin Dells</p>
-      <h1 class="t-display mb-5 mt-3.5 text-[62px] text-masa sm:text-[84px] xl:text-[118px]">
+      <p class="eyebrow text-maiz" data-intro style="--i:0">231 Broadway · Wisconsin Dells</p>
+      <h1 data-intro style="--i:1" class="t-display mb-5 mt-3.5 text-[62px] text-masa sm:text-[84px] xl:text-[118px]">
         Homemade tortillas. <span class="block text-maiz">Real tacos.</span>
       </h1>
-      <p class="max-w-[500px] text-[17px] lg:text-xl">Homemade corn tortillas, made fresh every day. Ten traditional cuts, from asada to lengua. Quesabirria with consomé for dipping.</p>
-      <div class="mt-8 flex flex-col gap-3.5 sm:flex-row">
-        <a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="<?php echo esc_url(teg_link('order', 'home_hero')); ?>"<?php echo teg_track_attrs('order_click', 'home_hero'); ?>>
+      <p class="max-w-[500px] text-[17px] lg:text-xl" data-intro style="--i:2">Homemade corn tortillas, made fresh every day. Ten traditional cuts, from asada to lengua. Quesabirria with consomé for dipping.</p>
+      <div class="mt-8 flex flex-col gap-3.5 sm:flex-row" data-intro style="--i:3">
+        <a class="btn btn-masa" href="<?php echo esc_url(teg_link('order', 'home_hero')); ?>"<?php echo teg_track_attrs('order_click', 'home_hero'); ?>>
           Order Ahead <?php echo teg_flor(); ?>
         </a>
         <a class="btn btn-serrano" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
       </div>
     </div>
 
-    <div class="relative mx-auto my-8 size-[330px] sm:size-[440px] lg:my-0 lg:-mb-[120px] lg:-mr-[60px] lg:ml-auto lg:size-[600px] lg:self-end">
+    <div data-intro style="--i:2" class="relative mx-auto my-8 size-[330px] sm:size-[440px] lg:my-0 lg:-mb-[120px] lg:-mr-[60px] lg:ml-auto lg:size-[600px] lg:self-end">
       <div class="absolute inset-0 overflow-hidden rounded-full border-[12px] border-masa shadow-[0_0_0_6px_var(--color-comal),14px_18px_0_6px_rgba(26,25,25,0.35)] lg:border-[16px]">
         <?php
         // TODO: [PENDIENTE foto 1b] tacos-plate-top-view-wisconsin-dells.webp (cenital, recorte circular).
         // Alt: "Quesabirria tacos with melted cheese and a cup of birria consomé at Tacos El Güero in Wisconsin Dells"
-        // Foto real de Toast (Taco Dinner) mientras llega la 1b.
         teg_photo_placeholder('FOTO 1b · Quesabirria y tacos desde arriba, en plato', 'size-full rounded-full', true, array(
-          'src' => 'menu/taco-dinner-wisconsin-dells.webp',
-          'alt' => 'Taco Dinner with Mexican rice and beans at Tacos El Güero in Wisconsin Dells',
-          'position' => '50% 58%',
+          'media'    => 'stock-quesabirria-plate-top-view',
+          'src'      => 'menu/taco-dinner-wisconsin-dells.webp', // respaldo: foto real de Toast
+          'alt'      => 'Crispy birria tacos with salsa and consomé on a plate, seen from above',
+          'stock'    => true,
+          'position' => '40% 50%',
+          'sizes'    => '(min-width: 1024px) 900px, 660px',
+          'eager'    => true,
         ));
         ?>
       </div>
@@ -151,13 +154,13 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
   <ol class="grid gap-5 lg:grid-cols-[1.3fr_1fr_1fr]">
     <?php
     $steps = array(
-      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa', 'stock/stock-tortillas.webp', 'Golden griddled tortillas on a plate'),
-      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa', 'stock/stock-tortilla-stand.webp', 'Stack of fresh tortillas at a market stand'),
-      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal', 'stock/stock-comal.webp', 'Masa cooking in a pan over an open fire'),
+      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa', 'stock-corn-masa', 'Hands kneading corn masa in a clay bowl'),
+      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa', 'stock-tortilla-press', 'Hands pressing a corn tortilla by hand'),
+      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal', 'stock-tortillas-comal', 'Corn tortillas cooking on a flat griddle'),
     );
     foreach ($steps as $i => $step) : ?>
       <li>
-        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]', false, array('src' => $step[3], 'alt' => $step[4], 'stock' => true)); ?>
+        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]', false, array('media' => $step[3], 'alt' => $step[4], 'stock' => true, 'sizes' => '(min-width: 1024px) 560px, 100vw')); ?>
         <h3 class="mt-4 flex items-center gap-3 font-display text-[28px] font-extrabold uppercase">
           <span class="inline-flex size-[38px] items-center justify-center rounded-full border-2 border-comal bg-maiz text-xl"><?php echo $i + 1; ?></span>
           <?php echo esc_html($step[0]); ?>
@@ -198,7 +201,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
     // TODO: [PENDIENTE foto 1 / video 11] vertical del queso estirándose.
     // Alt: "Quesabirria taco being dipped in birria consomé with melted cheese stretching"
     teg_photo_placeholder('FOTO 11 · Queso estirándose al sacar el taco del consomé (vertical)', 'h-[420px] rounded-t-[300px] rounded-b-[20px] border-4 border-salsa lg:h-[620px]', true, array(
-      'src' => 'stock/stock-quesabirria-vertical.webp', 'alt' => 'Crispy birria quesadilla with a cup of consomé', 'stock' => true,
+      'video' => 'quesabirria-dip.mp4', 'poster' => 'stock/quesabirria-dip-poster.webp', 'alt' => 'Crispy birria taco dipped in consomé, dripping as it is lifted', 'stock' => true,
     ));
     ?>
 
@@ -255,11 +258,11 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
   <?php
   // TODO: [PENDIENTE foto 8] tacos-el-guero-231-broadway.webp (fachada con el letrero, de noche).
   teg_photo_placeholder('FOTO 8 · Fachada con el letrero, de noche (a todo lo ancho)', 'h-[260px] lg:absolute lg:inset-0 lg:h-full', false, array(
-    'src' => 'stock/stock-dining-room.webp', 'alt' => 'Warm pendant lights in a restaurant dining room', 'stock' => true, 'position' => '50% 15%',
+    'media' => 'stock-taqueria-ambience', 'alt' => 'Open kitchen with warm pendant lights', 'stock' => true, 'sizes' => '100vw',
   ));
   ?>
   <div class="relative mx-4 -mt-10 rounded-2xl border-[3px] border-comal bg-serrano p-7 text-masa shadow-[10px_10px_0_var(--color-comal)] lg:absolute lg:left-[max(40px,calc(50%-580px))] lg:top-[70px] lg:m-0 lg:w-[480px] lg:p-10">
-    <p class="mb-3.5 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white">
+    <p class="mb-3.5 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white data-[closed]:hidden" data-open-today<?php echo teg_hours_today() ? '' : ' data-closed'; ?>>
       <span class="size-2 rounded-full bg-white" aria-hidden="true"></span>
       OPEN TODAY · <span data-hours-today><?php echo esc_html(teg_hours_today()); ?></span>
     </p>

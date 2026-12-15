@@ -8,6 +8,8 @@
   <body <?php body_class('pb-[62px] lg:pb-0'); ?>>
     <?php wp_body_open(); ?>
 
+    <?php if (teg_intro_enabled()) get_template_part('template-parts/intro'); ?>
+
     <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
       <symbol id="teg-flor" viewBox="0 0 20 20">
         <g fill="currentColor">

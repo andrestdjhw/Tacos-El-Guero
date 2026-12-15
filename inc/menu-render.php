@@ -23,10 +23,15 @@ function teg_menu_card($item, $args = array()) {
   $available = !empty($item['available']);
   ?>
   <article class="sticker-tilt flex flex-col rounded-card border-2 border-comal bg-white p-6 shadow-[6px_6px_0_var(--color-comal)] <?php echo esc_attr($args['class']); ?>">
-    <?php if (!empty($item['image'])) : /* Foto del artículo (Toast o stock temporal): tiene prioridad sobre la ilustración. */
-      $size = wp_getimagesize(get_theme_file_path('/assets/img/' . $item['image'])) ?: array(540, 720); ?>
-      <?php if (!empty($item['stock'])) : ?><!-- TODO: foto de stock temporal (<?php echo esc_html($item['image']); ?>). Reemplazar por la foto real de Toast antes del lanzamiento. --><?php endif; ?>
-      <img class="-mx-6 -mt-6 mb-5 aspect-[4/3] w-[calc(100%+3rem)] max-w-none rounded-t-[calc(var(--radius-card)-2px)] border-b-2 border-comal object-cover <?php echo empty($item['stock']) ? 'object-[50%_62%]' : ''; ?>" src="<?php echo esc_url(teg_img($item['image'])); ?>" alt="<?php echo esc_attr($item['alt'] ?? $item['name']); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" loading="lazy" decoding="async">
+    <?php
+    $photo_class = '-mx-6 -mt-6 mb-5 aspect-[4/3] w-[calc(100%+3rem)] max-w-none rounded-t-[calc(var(--radius-card)-2px)] border-b-2 border-comal object-cover';
+    $media_img   = !empty($item['media']) ? teg_media_img($item['media'], $item['alt'] ?? $item['name'], $photo_class, array('sizes' => '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw', 'size' => 'large')) : '';
+    if ($media_img || !empty($item['image'])) : /* Foto del artículo: biblioteca de medios, luego archivo del tema; tiene prioridad sobre la ilustración. */ ?>
+      <?php if (!empty($item['stock'])) : ?><!-- TODO: foto de stock temporal (<?php echo esc_html($item['media'] ?? $item['image']); ?>). Reemplazar por la foto real de Toast antes del lanzamiento. --><?php endif; ?>
+      <?php if ($media_img) : echo $media_img; // phpcs:ignore -- wp_get_attachment_image
+      else : $size = wp_getimagesize(get_theme_file_path('/assets/img/' . $item['image'])) ?: array(540, 720); ?>
+        <img class="<?php echo esc_attr($photo_class); ?> object-[50%_62%]" src="<?php echo esc_url(teg_img($item['image'])); ?>" alt="<?php echo esc_attr($item['alt'] ?? $item['name']); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" loading="lazy" decoding="async">
+      <?php endif; ?>
     <?php elseif ($args['image']) : ?>
       <img class="mx-auto mb-4 h-[100px] w-auto <?php echo $args['flip'] ? '-scale-x-100' : ''; ?>" src="<?php echo esc_url(teg_img($args['image'])); ?>" alt="" loading="lazy">
     <?php endif; ?>
@@ -53,7 +58,7 @@ function teg_menu_card($item, $args = array()) {
           <?php echo esc_html($args['label']); ?> <?php echo teg_flor(); ?>
         </a>
       <?php else : ?>
-        <span class="btn btn-sm cursor-not-allowed bg-comal/10 text-tinta">Sold out</span>
+        <span class="btn btn-sm btn-off cursor-not-allowed">Sold out</span>
       <?php endif; ?>
     </div>
   </article>

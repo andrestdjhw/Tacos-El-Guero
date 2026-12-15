@@ -12,7 +12,7 @@ get_header(); ?>
     <h1 class="t-display text-[52px] lg:text-[88px]">Gracias. <span class="text-maiz">We got your message.</span></h1>
     <p class="mt-5 text-xl">We'll get back to you soon. Hungry in the meantime?</p>
     <div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
-      <a class="btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]" href="<?php echo esc_url(teg_link('order', 'thank_you')); ?>"<?php echo teg_track_attrs('order_click', 'thank_you'); ?>>Order Ahead <?php echo teg_flor(); ?></a>
+      <a class="btn btn-masa" href="<?php echo esc_url(teg_link('order', 'thank_you')); ?>"<?php echo teg_track_attrs('order_click', 'thank_you'); ?>>Order Ahead <?php echo teg_flor(); ?></a>
       <a class="btn btn-serrano" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
     </div>
   </div>

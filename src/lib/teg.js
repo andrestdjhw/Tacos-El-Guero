@@ -103,7 +103,7 @@ export function nextOpen() {
   return ""
 }
 
-/** Horario corto del chatbot y footer: "Sun 10–9, Mon–Thu 11–9, Fri–Sat 11–10". */
+/** Horario corto del chatbot: "Fri–Sat 10–10, Sun 10–9". */
 export function hoursShort(sep = ", ") {
   const short = t => String(Number(t.split(":")[0]) % 12 || 12)
   const label = row => {

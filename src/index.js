@@ -50,14 +50,24 @@ if (window.matchMedia("(max-width: 767px)").matches) {
 }
 
 // Horario de hoy calculado en el navegador (la página puede venir de caché).
+// Los días cerrados se oculta la pastilla "Open today".
 const today = hoursToday()
-if (today) {
-  document.querySelectorAll("[data-hours-today]").forEach(el => {
-    el.textContent = today
+document.querySelectorAll("[data-hours-today]").forEach(el => {
+  el.textContent = today
+})
+document.querySelectorAll("[data-open-today]").forEach(el => {
+  el.toggleAttribute("data-closed", !today)
+})
+
+// Horario por día (Visit): resalta el día de hoy.
+// Videos en bucle: quietos (póster) si el usuario pidió menos movimiento.
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video[data-teg-video]").forEach(video => {
+    video.removeAttribute("autoplay")
+    video.pause()
   })
 }
 
-// Horario por día (Visit): resalta el día de hoy.
 document.querySelectorAll("[data-day]").forEach(el => {
   if (Number(el.dataset.day) === todayIndex()) el.dataset.today = "true"
 })

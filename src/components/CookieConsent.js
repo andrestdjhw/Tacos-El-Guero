@@ -76,7 +76,7 @@ export default function CookieConsent() {
           <div className="mt-4 flex flex-wrap gap-2.5">
             <button type="button" className="btn btn-salsa btn-sm" onClick={() => choose(true, true)}>Accept</button>
             <button type="button" className="btn btn-line btn-sm" onClick={() => choose(false, false)}>Decline</button>
-            <button type="button" className="btn btn-sm px-3 text-salsa-deep underline-offset-4 hover:underline" onClick={() => setView("settings")}>
+            <button type="button" className="inline-flex items-center px-3 py-2.5 font-display text-[17px] font-bold uppercase tracking-[0.06em] text-salsa-deep underline-offset-4 hover:underline" onClick={() => setView("settings")}>
               Settings
             </button>
           </div>

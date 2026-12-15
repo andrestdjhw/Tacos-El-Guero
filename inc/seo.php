@@ -109,7 +109,7 @@ add_action('wp_head', function () {
     echo '<link rel="canonical" href="' . esc_url(home_url('/')) . "\">\n";
   }
 
-  // Open Graph (BRIEF 5.6). TODO: [PENDIENTE] og:image de quesabirria 1200×630 con logo.
+  // Open Graph (BRIEF 5.6). TODO: foto de stock temporal en og:image; reemplazar por la quesabirria real 1200×630 con logo.
   $og_title = is_front_page() ? 'Tacos El Güero · Homemade tortillas. Real tacos.' : wp_get_document_title();
   $og_desc  = is_front_page()
     ? 'Ten traditional cuts on homemade corn tortillas, plus quesabirria with consomé. 231 Broadway, Wisconsin Dells.'
@@ -121,6 +121,11 @@ add_action('wp_head', function () {
     echo '<meta property="og:description" content="' . esc_attr($og_desc) . "\">\n";
   }
   echo '<meta property="og:url" content="' . esc_url(is_front_page() ? home_url('/') : get_permalink()) . "\">\n";
+  echo '<meta property="og:image" content="' . esc_url(teg_img('og-quesabirria.jpg')) . "\">\n";
+  echo '<meta property="og:image:width" content="1200">' . "\n";
+  echo '<meta property="og:image:height" content="630">' . "\n";
+  echo '<meta property="og:image:alt" content="Crispy birria tacos with consomé and salsas on a plate, with the Tacos El Güero logo">' . "\n";
+  echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
   echo '<meta name="theme-color" content="#204827">' . "\n";
 }, 1);
 

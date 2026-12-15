@@ -11,7 +11,7 @@ $gift_btn = '<a class="btn btn-serrano" href="' . esc_url(teg_link('gift_cards',
 get_template_part('template-parts/page-hero', null, array(
   'title'   => 'Rewards & Gift Cards',
   'crumb'   => 'Rewards & Gift Cards',
-  'actions' => str_replace('btn btn-salsa', 'btn btn-masa shadow-[0_4px_0_var(--color-salsa-deep)]', $join_btn) . $gift_btn,
+  'actions' => str_replace('btn btn-salsa', 'btn btn-masa', $join_btn) . $gift_btn,
 ));
 ?>
 
