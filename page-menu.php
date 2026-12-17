@@ -27,7 +27,7 @@ $chips = array(
 /** Encabezado de sección + nota de precios. */
 function teg_menu_section_open($id, $title, $extra = '') {
   ?>
-  <section id="<?php echo esc_attr($id); ?>" class="scroll-mt-[160px] py-12 lg:scroll-mt-[170px] lg:py-16" aria-labelledby="<?php echo esc_attr($id); ?>-title" data-spy-section>
+  <section id="<?php echo esc_attr($id); ?>" class="scroll-mt-[calc(var(--teg-admin-bar)+160px)] py-12 lg:scroll-mt-[calc(var(--teg-admin-bar)+170px)] lg:py-16" aria-labelledby="<?php echo esc_attr($id); ?>-title" data-spy-section>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <h2 id="<?php echo esc_attr($id); ?>-title" class="t-display text-[48px] text-salsa lg:text-[68px]"><?php echo esc_html($title); ?></h2>
       <?php echo $extra; // phpcs:ignore -- HTML armado en la plantilla ?>
@@ -52,7 +52,7 @@ get_template_part('template-parts/page-hero', null, array(
 ?>
 
 <!-- Chips fijos de categorías -->
-<nav aria-label="Menu categories" class="sticky top-[64px] z-30 -mt-[26px] border-b-2 border-comal/10 bg-masa/95 pt-[26px] backdrop-blur lg:top-[72px]" data-scrollspy>
+<nav aria-label="Menu categories" class="sticky top-[calc(var(--teg-admin-bar)+64px)] z-30 -mt-[26px] border-b-2 border-comal/10 bg-masa/95 pt-[26px] backdrop-blur lg:top-[calc(var(--teg-admin-bar)+72px)]" data-scrollspy>
   <ul class="mx-auto flex max-w-[1240px] gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] lg:justify-center lg:px-10">
     <?php foreach ($chips as $id => $label) : ?>
       <li class="shrink-0">
@@ -99,14 +99,11 @@ get_template_part('template-parts/page-hero', null, array(
   /* ---------- Secciones con tarjetas ---------- */
   foreach (array('quesabirria', 'burritos', 'quesadillas', 'appetizers') as $id) :
     $category = $categories[$id];
-    teg_menu_section_open($id, $category['name']);
+    $carousel = count($category['items']) > 3;
+    teg_menu_section_open($id, $category['name'], $carousel ? teg_carousel_controls($id, $category['name']) : '');
+    teg_menu_cards($category['items'], $id, $category['name']);
+    teg_menu_section_close($price_note);
     ?>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <?php foreach ($category['items'] as $item) {
-        teg_menu_card($item);
-      } ?>
-    </div>
-    <?php teg_menu_section_close($price_note); ?>
   <?php endforeach; ?>
 
   <?php

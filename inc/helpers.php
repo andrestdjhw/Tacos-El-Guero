@@ -236,7 +236,8 @@ function teg_media_img($name, $alt, $classes = '', $opts = array()) {
     return '';
   }
   $attrs = array(
-    'class'    => trim('block w-full object-cover ' . $classes),
+    // w-full solo si la clase no trae su propio ancho (las tarjetas usan w-[calc(100%+3rem)]).
+    'class'    => trim('block ' . (preg_match('/(^|\s)w-/', $classes) ? '' : 'w-full ') . 'object-cover ' . $classes),
     'alt'      => $alt,
     'loading'  => empty($opts['eager']) ? 'lazy' : 'eager',
     'decoding' => 'async',

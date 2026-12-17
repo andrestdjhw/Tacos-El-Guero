@@ -25,7 +25,7 @@
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-maiz focus:px-4 focus:py-2 focus:font-display focus:font-bold focus:uppercase">Skip to content</a>
 
     <!-- Barra superior + Navbar + modal de pedido (React: src/components/Header.js) -->
-    <div id="teg-header" class="sticky top-0 z-40 lg:-top-[38px]"></div>
+    <div id="teg-header" class="sticky top-[var(--teg-admin-bar)] z-40 lg:top-[calc(var(--teg-admin-bar)-38px)]"></div>
     <noscript>
       <nav class="bg-serrano px-5 py-4 text-masa">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="font-display text-2xl font-bold uppercase"><?php echo esc_html(teg('name')); ?></a>

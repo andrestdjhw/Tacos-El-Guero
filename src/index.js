@@ -72,6 +72,31 @@ document.querySelectorAll("[data-day]").forEach(el => {
   if (Number(el.dataset.day) === todayIndex()) el.dataset.today = "true"
 })
 
+// Carruseles de tarjetas (Menu): flechas que avanzan una tarjeta y se apagan en los extremos.
+document.querySelectorAll("[data-carousel-track]").forEach(track => {
+  const controls = document.querySelector(`[data-carousel-controls="${track.id}"]`)
+  if (!controls) return
+  const prev = controls.querySelector("[data-carousel-prev]")
+  const next = controls.querySelector("[data-carousel-next]")
+  const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  const step = () => {
+    const slide = track.querySelector("[data-slide]")
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+    return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth
+  }
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth - 2
+    controls.hidden = max <= 0
+    prev.disabled = track.scrollLeft <= 2
+    next.disabled = track.scrollLeft >= max
+  }
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: smooth }))
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: smooth }))
+  track.addEventListener("scroll", update, { passive: true })
+  window.addEventListener("resize", update)
+  update()
+})
+
 // Chips de categorías (Menu): marca la sección visible.
 const spy = document.querySelector("[data-scrollspy]")
 if (spy && "IntersectionObserver" in window) {

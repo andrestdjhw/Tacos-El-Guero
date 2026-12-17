@@ -65,6 +65,47 @@ function teg_menu_card($item, $args = array()) {
   <?php
 }
 
+/**
+ * Tarjetas de una sección del menú. Hasta 3: cuadrícula. Más de 3: carrusel con scroll-snap
+ * (3 visibles en escritorio, 2 en tablet, 1 y un poco de la siguiente en móvil).
+ * Las flechas van en el encabezado de la sección: teg_carousel_controls($id).
+ */
+function teg_menu_cards($items, $id, $label, $card_args = array()) {
+  $items = array_values(array_filter($items));
+  if (count($items) <= 3) {
+    echo '<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">';
+    foreach ($items as $item) {
+      teg_menu_card($item, $card_args);
+    }
+    echo '</div>';
+    return;
+  }
+  $total = count($items);
+  ?>
+  <div id="<?php echo esc_attr($id); ?>-track" class="teg-carousel-track -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-6 pt-3 lg:-mx-4 lg:scroll-px-4 lg:px-4" role="region" aria-roledescription="carousel" aria-label="<?php echo esc_attr($label); ?>" tabindex="0" data-carousel-track>
+    <?php foreach ($items as $i => $item) : ?>
+      <div class="flex w-[85%] shrink-0 snap-start md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(($i + 1) . ' of ' . $total); ?>" data-slide>
+        <?php teg_menu_card($item, wp_parse_args(array('class' => 'w-full'), $card_args)); ?>
+      </div>
+    <?php endforeach; ?>
+  </div>
+  <?php
+}
+
+/** Flechas del carrusel (van junto al título de la sección). */
+function teg_carousel_controls($id, $label) {
+  $btn     = 'grid size-12 place-items-center rounded-full border-[3px] border-comal bg-masa text-comal shadow-[3px_3px_0_var(--color-salsa)] transition hover:bg-salsa hover:text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-dashed focus-visible:outline-salsa-deep disabled:pointer-events-none disabled:opacity-35';
+  $chevron = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>';
+  ob_start();
+  ?>
+  <div class="flex gap-3" data-carousel-controls="<?php echo esc_attr($id); ?>-track" hidden>
+    <button type="button" class="<?php echo esc_attr($btn); ?>" aria-controls="<?php echo esc_attr($id); ?>-track" aria-label="<?php echo esc_attr('Previous: ' . $label); ?>" data-carousel-prev><?php printf($chevron, 'M15 5l-7 7 7 7'); ?></button>
+    <button type="button" class="<?php echo esc_attr($btn); ?>" aria-controls="<?php echo esc_attr($id); ?>-track" aria-label="<?php echo esc_attr('Next: ' . $label); ?>" data-carousel-next><?php printf($chevron, 'M9 5l7 7-7 7'); ?></button>
+  </div>
+  <?php
+  return ob_get_clean();
+}
+
 /** Lista simple con puntos guía (Sides, Drinks, Desserts): estilo menú impreso. */
 function teg_menu_list($items) {
   ?>

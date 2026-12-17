@@ -58,12 +58,12 @@ export default function Header() {
           <NavList items={left} className="hidden lg:flex" />
 
           <a href={TEG.home} className="relative z-10 block lg:mx-12" aria-label="Tacos El Güero, home">
-            {/* TODO: [PENDIENTE logo en vector] cambiar por el SVG del branding (versión crema). */}
+            {/* Logo principal en Masa Madre (assets/img/brand). TODO: [PENDIENTE logo en vector] usar el SVG si llega. */}
             <img
               src={TEG.logo?.masa}
               alt="Tacos El Güero"
-              width="993"
-              height="596"
+              width="720"
+              height="401"
               className={`relative w-auto drop-shadow-[0_4px_0_rgba(0,0,0,0.25)] transition-all duration-200 ${
                 scrolled ? "top-1 h-[46px] lg:top-2 lg:h-14" : "top-3 h-[54px] lg:top-5 lg:h-[84px]"
               }`}
@@ -240,7 +240,7 @@ function MobileMenu({ onClose, onOrder }) {
   }, [onClose])
 
   return (
-    <div id="teg-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 overflow-y-auto bg-serrano text-masa lg:hidden">
+    <div id="teg-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-x-0 bottom-0 top-[var(--teg-admin-bar)] z-50 overflow-y-auto bg-serrano text-masa lg:hidden">
       <div className="flex h-[70px] items-center justify-between px-5">
         <img src={TEG.logo?.masa} alt="" className="relative top-3 h-[54px] w-auto" />
         <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="p-1">

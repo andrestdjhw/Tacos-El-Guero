@@ -29,14 +29,14 @@ get_template_part('template-parts/page-hero', null, array(
 </section>
 
 <!-- ============ GIFT CARDS ============ -->
-<section id="gift-cards" class="scroll-mt-[120px] mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]" aria-labelledby="gift-title">
+<section id="gift-cards" class="scroll-mt-[calc(var(--teg-admin-bar)+120px)] mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]" aria-labelledby="gift-title">
   <!-- Tarjeta de regalo ilustrada (no es la tarjeta real de Toast). -->
   <div class="order-2 lg:order-1" aria-hidden="true">
     <div class="sticker-tilt relative mx-auto aspect-[1.6] w-full max-w-[500px] rotate-3 overflow-hidden rounded-[22px] border-[3px] border-comal bg-serrano shadow-[12px_12px_0_var(--color-comal)]">
       <div class="talavera absolute inset-x-0 top-0"></div>
       <div class="talavera absolute inset-x-0 bottom-0 rotate-180"></div>
       <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
-        <img class="h-[44%] w-auto" src="<?php echo esc_url(teg_img('logo-masa.png')); ?>" alt="" loading="lazy">
+        <img class="h-[44%] w-auto" src="<?php echo esc_url(teg_img('brand/logo-principal-masa.webp')); ?>" alt="" loading="lazy">
         <span class="rounded-full bg-maiz px-4 py-0.5 font-display text-lg font-extrabold tracking-[0.16em] text-comal">GIFT CARD</span>
       </div>
     </div>

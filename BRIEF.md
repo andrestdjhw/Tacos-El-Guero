@@ -43,7 +43,7 @@
 - [ ] **Tiempo de espera:** el reporte pone la meta de menos de 5 minutos por orden. **No se publica ningún tiempo** hasta que el cliente lo mida y lo confirme. El copy dice "fast" de forma general solo si el cliente está de acuerdo.
 - [ ] **Asientos:** ¿hay mesas adentro? ¿afuera? ¿cuántas aprox.? Va en Plan Your Visit.
 - [ ] **Estacionamiento** más cercano (Broadway tiene parquímetros y lotes municipales; confirmar cuál recomiendan).
-- [ ] **Horario por temporada.** Toast muestra hoy: Sun 10AM–9PM, Mon–Thu 11AM–9PM, Fri–Sat 11AM–10PM. ¿Es igual todo el año? ¿Cierran en invierno? Va igual en sitio, Toast, Google y schema.
+- [x] **Horario.** Confirmado por el cliente el 15 dic 2026: Fri–Sat 10AM–10PM, Sun 10AM–9PM (lunes a jueves no se publica horario). Va igual en sitio, Toast, Google y schema.
 - [ ] **Se habla español:** el reporte dice que la comunidad hispana local es la base fuera de temporada. ¿Se atiende en español? Si sí, va "Se habla español" en la barra superior y en Visit.
 - [ ] **Redes:** Facebook `facebook.com/profile.php?id=61574523426725` (está en el sitio actual). El reporte usa `@tacosElGueroWI` para Instagram; confirmar que existe y el usuario exacto. ¿TikTok? Pedir que reserven un usuario corto en Facebook (ej. `facebook.com/tacoselguerodells`).
 - [ ] **Reseñas reales** de Google para destacar (3–5, palabra por palabra) y la calificación actual. El widget va igual (estándar 828), pero sin número de estrellas escrito a mano.
@@ -56,7 +56,7 @@
 - **Dirección:** 231 Broadway, Wisconsin Dells, WI 53965 (sitio actual, Toast y branding).
 - **Teléfono:** (608) 253-0012 · `tel:+16082530012` (sitio actual y Toast).
 - **Año de apertura:** 2025 (branding, lámina "Sobre Tacos El Güero").
-- **Horario en Toast (9 dic 2026):** Sun 10:00AM–9:00PM · Mon–Thu 11:00AM–9:00PM · Fri–Sat 11:00AM–10:00PM.
+- **Horario (confirmado por el cliente, 15 dic 2026):** Fri–Sat 10:00AM–10:00PM · Sun 10:00AM–9:00PM. Lunes a jueves no se publica horario. Toast y Google deben actualizarse para coincidir.
 - **Lealtad y tarjetas de regalo:** existen en Toast. Gift cards: `https://www.toasttab.com/tacos-el-guero-231-broadway/giftcards`.
 - **Menú y precios:** los de Toast al 9 dic 2026 (sección 4.2).
 
@@ -417,7 +417,7 @@ Tarjetas (ilustración o foto, nombre, una línea). **Cada una `[CONFIRMAR]` con
 
 - **H1:** Plan your visit
 - **Intro:** Tacos El Güero is at 231 Broadway in downtown Wisconsin Dells, WI 53965. Walk in and order at the counter, or order ahead on Toast and pick up.
-- **Bloque datos:** dirección (link a Maps) · teléfono · horario completo por día (de Toast; `[CONFIRMAR por temporada]`) · **Botones:** Get Directions · Order Ahead
+- **Bloque datos:** dirección (link a Maps) · teléfono · horario completo por día (solo los días que abren) · **Botones:** Get Directions · Order Ahead
 - **H2:** Getting here
 - **Texto:** We're on Broadway, the main street downtown, between the river and the shops. `[PENDIENTE: estacionamiento recomendado y tiempo en auto desde el área de los waterparks (ej. Wisconsin Dells Pkwy). El reporte pide indicaciones desde los parques; el cliente las confirma.]`
 - **H2:** Eat here or take it with you
@@ -475,7 +475,7 @@ Tarjetas (ilustración o foto, nombre, una línea). **Cada una `[CONFIRMAR]` con
 
 ### 4.11 FAQ — `/faq/` (schema FAQPage; en el Home van las 4 primeras)
 - **Where is Tacos El Güero?** At 231 Broadway in downtown Wisconsin Dells, WI 53965.
-- **What are your hours?** Sunday 10 AM–9 PM, Monday to Thursday 11 AM–9 PM, and Friday and Saturday 11 AM–10 PM. `[CONFIRMAR por temporada]`
+- **What are your hours?** Friday and Saturday 10 AM–10 PM, and Sunday 10 AM–9 PM.
 - **Can I order ahead?** Yes. Order online through Toast and pick up at the counter.
 - **Are your tortillas really homemade?** Yes. Our corn tortillas are made fresh every day in our kitchen.
 - **How much is a taco?** $4.75 each, any cut. `[se actualiza desde menu.json]`
@@ -510,7 +510,7 @@ Tarjetas (ilustración o foto, nombre, una línea). **Cada una `[CONFIRMAR]` con
 - **Saludo:** Hola. Hungry? I can help you order, find us, or answer a quick question.
 - **Botones:** Order ahead · Hours · Directions · What's good? · Big order
 - **Order ahead →** Here's our online ordering. Pick up at 231 Broadway. [Order Ahead]
-- **Hours →** Today we're open [HOURS_TODAY]. Full hours: Sun 10–9, Mon–Thu 11–9, Fri–Sat 11–10.
+- **Hours →** Today we're open [HOURS_TODAY]. Full hours: Fri–Sat 10–10, Sun 10–9.
 - **Directions →** We're at 231 Broadway, downtown Wisconsin Dells. [Get Directions]
 - **What's good? →** First time? Get the Quesabirria con Consomé ($18.99) and one taco of something new, like suadero or lengua ($4.75). Dip everything.
 - **Big order →** `[CONFIRMAR]` Call us at (608) 253-0012 or send the details on our Groups page.
@@ -735,7 +735,7 @@ La compra ocurre en Toast, no en WordPress (igual que Bobalicious):
   "sameAs": ["https://www.facebook.com/profile.php?id=61574523426725", "[Instagram]", "[TikTok]"]
 }
 ```
-- Horario `[CONFIRMAR por temporada]`; si cambia, cambiar aquí, en Toast y en GBP el mismo día.
+- Horario: Fri–Sat 10AM–10PM, Sun 10AM–9PM (cliente, 15 dic 2026); si cambia, cambiar aquí, en Toast y en GBP el mismo día.
 - `/menu/`: schema `Menu` con `MenuSection` y `MenuItem` (nombre, descripción, `offers.price`, `priceCurrency: USD`) desde `menu.json`.
 - FAQ: `FAQPage`. **Sin `aggregateRating`** hasta que se muestren reseñas reales en la página.
 - `[CONFIRMAR]` Si se menciona San Antonio: `"parentOrganization"` o `"sameAs"` no aplica; solo un link normal.
@@ -789,6 +789,6 @@ El reporte y el branding dicen que la comunidad hispana local sostiene el negoci
 | Precios del menú (4.2) | Menu, tarjetas, chatbot, sticker | Toast, 9 dic 2026 (en `menu.json`) |
 | Tacos por orden de 1 a 10 | Menu, Home | Toast |
 | 4 tortillas por $1.99 | Tacos, Menu | Toast |
-| Horario | Global | Toast, 9 dic 2026 (`[CONFIRMAR por temporada]`) |
+| Horario | Global | Cliente, 15 dic 2026 (Fri–Sat 10–10, Sun 10–9) |
 
 **Prohibido:** cualquier número del reporte de Manuel (turistas, impacto económico, ventas, ticket, transacciones, márgenes, empleados, IBISWorld, % de segmentos), calificaciones o número de reseñas escritos a mano, tiempos de espera, "X tacos vendidos", superlativos ("best in Wisconsin").

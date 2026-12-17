@@ -13,8 +13,8 @@ export default function Footer() {
       <footer className="bg-serrano text-center text-masa">
         <div className="talavera" aria-hidden="true" />
         <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-12 lg:px-10">
-          {/* TODO: [PENDIENTE logo en vector] versión Masa Madre en SVG. */}
-          <img src={TEG.logo?.masa} alt="Tacos El Güero" width="993" height="596" loading="lazy" className="mx-auto h-[120px] w-auto lg:h-[140px]" />
+          {/* Logo principal en Masa Madre (assets/img/brand). TODO: [PENDIENTE logo en vector] usar el SVG si llega. */}
+          <img src={TEG.logo?.masa} alt="Tacos El Güero" width="720" height="401" loading="lazy" className="mx-auto h-[120px] w-auto lg:h-[140px]" />
           <p className="mb-7 mt-3 font-display text-[28px] font-extrabold uppercase text-maiz">Homemade tortillas. Real tacos.</p>
 
           <nav aria-label="Footer">

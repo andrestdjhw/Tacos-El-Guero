@@ -9,6 +9,8 @@ require_once get_theme_file_path('/inc/setup.php');
 require_once get_theme_file_path('/inc/forms.php');
 require_once get_theme_file_path('/inc/tracking.php');
 require_once get_theme_file_path('/inc/reviews.php');
+require_once get_theme_file_path('/inc/login.php');
+require_once get_theme_file_path('/inc/backup.php');
 
 function tacos_el_guero_load_assets() {
   $asset = include get_theme_file_path('/build/index.asset.php');
@@ -74,9 +76,10 @@ function tacos_el_guero_js_data() {
     'social'    => teg('social'),
     'confirmed' => teg('confirmed'),
     'nav'       => teg_nav(),
+    // Logos del branding (wp media, dic 2026) en Masa Madre / Salsa Brava: assets/img/brand/.
     'logo'      => array(
-      'masa'  => teg_img('logo-masa.png'),
-      'salsa' => teg_img('logo-salsa.png'),
+      'masa'       => teg_img('brand/logo-principal-masa.webp'),
+      'salsa'      => teg_img('brand/logo-principal-salsa.webp'),
     ),
     'menu'      => array(
       'tacoOrders'   => $taco_orders,

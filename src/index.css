@@ -301,6 +301,26 @@
   }
 }
 
+/* Barra de administración de WordPress (solo con sesión iniciada): el header sticky, los chips
+   del menú y el menú móvil se recorren su alto para no quedar tapados. En pantallas de 600px o
+   menos WordPress la deja desplazarse con la página, así que ahí no se compensa. */
+:root {
+  --teg-admin-bar: 0px;
+}
+body.admin-bar {
+  --teg-admin-bar: 32px;
+}
+@media (max-width: 782px) {
+  body.admin-bar {
+    --teg-admin-bar: 46px;
+  }
+}
+@media (max-width: 600px) {
+  body.admin-bar {
+    --teg-admin-bar: 0px;
+  }
+}
+
 /* Contenido del header antes de que monte React: reserva el alto (evita CLS). */
 #teg-header:empty {
   min-height: 96px;
@@ -564,6 +584,19 @@ html.teg-intro-skip [data-intro] {
 }
 @keyframes teg-intro-rise {
   from { transform: translateY(36px); opacity: 0; }
+}
+
+/* Carrusel de tarjetas del menú (inc/menu-render.php): sin barra de scroll visible. */
+.teg-carousel-track {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.teg-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.teg-carousel-track:focus-visible {
+  outline: 3px dashed var(--color-salsa-deep);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
