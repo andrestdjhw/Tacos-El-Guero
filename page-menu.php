@@ -53,7 +53,7 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- Chips fijos de categorías -->
 <nav aria-label="Menu categories" class="sticky top-[calc(var(--teg-admin-bar)+64px)] z-30 -mt-[26px] border-b-2 border-comal/10 bg-masa/95 pt-[26px] backdrop-blur lg:top-[calc(var(--teg-admin-bar)+72px)]" data-scrollspy>
-  <ul class="mx-auto flex max-w-[1240px] gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] lg:justify-center lg:px-10">
+  <ul class="mx-auto flex max-w-(--teg-container) gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] lg:justify-center lg:px-10">
     <?php foreach ($chips as $id => $label) : ?>
       <li class="shrink-0">
         <a href="#<?php echo esc_attr($id); ?>" class="block rounded-full border-2 border-comal bg-white px-4 py-1.5 font-display text-base font-bold uppercase tracking-[0.06em] transition-colors hover:bg-maiz data-[active=true]:border-serrano data-[active=true]:bg-serrano data-[active=true]:text-masa">
@@ -64,7 +64,7 @@ get_template_part('template-parts/page-hero', null, array(
   </ul>
 </nav>
 
-<div class="mx-auto max-w-[1240px] px-5 lg:px-10">
+<div class="mx-auto max-w-(--teg-container) px-5 lg:px-10">
 
   <?php
   /* ---------- Tacos ---------- */
@@ -124,8 +124,8 @@ get_template_part('template-parts/page-hero', null, array(
 </div>
 
 <!-- CTA final -->
-<section class="bg-serrano text-masa">
-  <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-5 py-14 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
+<section class="print-green bg-serrano text-masa">
+  <div class="mx-auto flex max-w-(--teg-container) flex-col items-center gap-6 px-5 py-14 text-center lg:flex-row lg:justify-between lg:px-10 lg:text-left">
     <h2 class="t-display text-[40px] lg:text-[56px]">Ready? <span class="text-maiz">Order ahead and skip the line.</span></h2>
     <a class="btn btn-salsa shrink-0" href="<?php echo esc_url(teg_link('order', 'menu_bottom')); ?>"<?php echo teg_track_attrs('order_click', 'menu_bottom'); ?>>
       Order Ahead <?php echo teg_flor(); ?>

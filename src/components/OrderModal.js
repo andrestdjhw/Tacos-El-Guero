@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react"
 import { TEG, link, externalProps, track } from "../lib/teg"
 import { CloseIcon, Flor } from "./Icons"
+import DeliveryLinks from "./DeliveryLinks"
 
 /**
  * Modal de pedido (BRIEF 4.0). Solo se abre al dar clic en "Order Ahead"
@@ -50,11 +51,7 @@ export default function OrderModal({ onClose }) {
           <a ref={firstRef} className="btn btn-salsa" href={link("order", "modal")} {...ext} onClick={onOrder}>
             Order for Pickup <Flor />
           </a>
-          {TEG.confirmed?.delivery && (
-            <a className="btn btn-serrano" href={link("order", "modal_delivery")} {...ext} onClick={onOrder}>
-              Order Delivery
-            </a>
-          )}
+          <DeliveryLinks location="modal" className="py-1" />
           <a
             className="btn btn-line"
             href={link("gift_cards", "modal")}

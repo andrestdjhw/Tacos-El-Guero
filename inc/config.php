@@ -46,10 +46,16 @@ function teg_config() {
       // TODO: [PENDIENTE: link directo de reseña del GBP]. Vacío = el botón no se muestra.
       'review'     => 'https://search.google.com/local/writereview?placeid=ChIJh4qL3ZRHB4gRTgFf7WYI6H0', // Place ID del GBP (231 Broadway), el mismo que usa Trustindex
       'agency'     => 'https://828marketingsolutions.com',
+      // Delivery por terceros (cliente, 17 dic 2026). Links limpios, sin tokens de sesión ni UTM de Google.
+      // Vacío = ese servicio no se muestra en el flotante "Delivery" (src/components/DeliveryFloat.js).
+      'doordash'   => 'https://www.doordash.com/store/tacos-el-g%C3%BCero-wisconsin-dells-35462029/',
+      'ubereats'   => 'https://www.ubereats.com/store/tacos-el-guero/0kTBcLPuXiSV0eE2NUCOqg',
     ),
 
     'social' => array(
       'facebook'  => 'https://www.facebook.com/profile.php?id=61574523426725',
+      // Perfil de Google Business (GMB) por Place ID: el mismo de Trustindex y del link de reseña.
+      'google'    => 'https://www.google.com/maps/place/?q=place_id:ChIJh4qL3ZRHB4gRTgFf7WYI6H0',
       // TODO: [CONFIRMAR usuario de Instagram; el reporte usa @tacosElGueroWI]
       'instagram' => '',
       'instagram_handle' => '',
@@ -60,7 +66,7 @@ function teg_config() {
     // Banderas [CONFIRMAR]: en false, el bloque no se muestra.
     'confirmed' => array(
       'spanish'     => false, // "Se habla español" en barra superior, Visit y FAQ
-      'delivery'    => false, // Botón "Order Delivery" del modal
+      'delivery'    => false, // Delivery propio por Toast: sin uso. DoorDash y Uber Eats salen de links.doordash / links.ubereats
       'san_antonio' => false, // Banda "Staying for dinner?"
       'alcohol'     => false, // Micheladas & Margaritas
       'groups'      => false, // Página Groups y respuesta del chatbot

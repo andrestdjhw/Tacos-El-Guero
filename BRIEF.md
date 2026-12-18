@@ -25,14 +25,14 @@
 ## 1. PENDIENTES (llenar antes de publicar)
 
 ### Bloquean el lanzamiento
-- [ ] **[PENDIENTE: logo en vector]** Del branding (lo tiene el equipo de diseño de 828): SVG del logo principal (con banner "Homemade Tortillas"), horizontal, "el Güero" corto, monograma "TG", versión en crema para fondos verdes y rojos. Más las ilustraciones de apoyo (taco, salsa, chile, guacamole, limón, botella) y el patrón de talavera en SVG.
+- [ ] **[PENDIENTE: logo en vector]** Del branding (lo tiene el equipo de diseño de 828): SVG del logo principal (con banner "Homemade Tortillas"), horizontal, "el Güero" corto, monograma "TG", versión en crema para fondos verdes y rojos. Más las ilustraciones de apoyo (taco, salsa, chile, guacamole, limón, botella) y el patrón de talavera en SVG. **Ilustraciones de producto recibidas (17 dic 2026):** 16 PNG oficiales en la biblioteca de medios (`Ilustracion_01`–`16`), aplicadas en el sitio como WebP en `assets/img/ilustraciones/`.
 - [ ] **[PENDIENTE: licencias web de Thrillington y Brandon Grotesque]** Thrillington solo se usa dentro del logo (va como imagen). Brandon Grotesque: si 828 no tiene la licencia web (Adobe Fonts la incluye), se usa **Outfit** de Google Fonts. Barlow Condensed es libre (Google Fonts). Ver sección 8.
 - [ ] **[PENDIENTE: fotos reales]** Lista en la sección 7. La foto principal de todo el sitio es **la quesabirria con consomé y el queso estirándose** (el reporte la pide como imagen principal en Google y en el sitio). Nada de stock ni IA. Las fotos del manual de marca son mockups; no se usan en el sitio.
 - [ ] **[PENDIENTE: link oficial de pedidos]** Hoy los botones del sitio de Toast van a `tacoselguero.toast.site/order`. Al quitar Toast Websites esa URL deja de existir. Hay que copiar de Toast Web › Online Ordering el link público tipo `https://www.toasttab.com/local/order/tacos-el-guero-231-broadway` y confirmarlo (sección 4.0).
 - [ ] **[PENDIENTE: link de alta en lealtad]** El de hoy es `tacoselguero.toast.site/join-our-loyalty`. Copiar el link oficial de Toast Loyalty.
 - [ ] **[PENDIENTE: ID de GA4 y de Meta Pixel]** Los da Carlos (sección 9). Dani solo los pega en WordPress. Carlos los pega también en Toast.
 - [ ] **[PENDIENTE: dominio]** El sitio vive en un subdominio de Toast (`tacoselguero.toast.site`). **No hay dominio propio.** Propuesta: `tacoselguerowi.com` o `tacoselguerodells.com` (revisar disponibilidad; el cliente decide). Se compra a nombre del cliente con acceso para 828.
-- [ ] **[CONFIRMAR: pedidos]** Toast dice "Only accepting scheduled orders" y el sitio actual dice "Delivery Or Pickup". ¿Aceptan pedidos para ya o solo programados? ¿Hay delivery por Toast? ¿DoorDash o Uber Eats? El sitio empuja **pickup** (el reporte recomienda que el delivery no pase del 15–20% del ingreso). Si solo es programado, los botones dicen "Order Ahead" y no "Order Now".
+- [ ] **[CONFIRMAR: pedidos]** Toast dice "Only accepting scheduled orders" y el sitio actual dice "Delivery Or Pickup". ¿Aceptan pedidos para ya o solo programados? ¿Hay delivery por Toast? ¿DoorDash o Uber Eats? El sitio empuja **pickup** (el reporte recomienda que el delivery no pase del 15–20% del ingreso). Si solo es programado, los botones dicen "Order Ahead" y no "Order Now". **Respuesta parcial (17 dic 2026):** hay delivery por **DoorDash y Uber Eats** (links en `inc/config.php`; flotante "Delivery" abajo a la izquierda en escritorio). Sigue pendiente: pedidos para ya vs. programados y delivery por Toast.
 
 ### El cliente debe confirmar (si algo no es cierto, se borra la frase completa)
 - [ ] **Los 10 cortes:** asada, pastor, tinga, suadero, carnitas, cabeza, buche, chorizo, tripas y lengua (vienen del branding). En Toast los tacos dicen "your choice of meat" y no se listan. Confirmar **cuáles hay todos los días**, de qué animal es cada uno (tripas de res o de cerdo) y si alguno cuesta más. La página Tacos describe cada corte (sección 4.3); si uno no existe, se quita su tarjeta.
@@ -160,9 +160,9 @@ Reglas:
 Fondo Chile Serrano, texto Masa Madre, Barlow Condensed 14px en mayúsculas con espaciado.
 
 #### Navbar (fija, React)
-- Fondo Chile Serrano. **Logo al centro** (versión crema), como el letrero de la fachada; a la izquierda Menu · Tacos · Quesabirria, a la derecha Visit · Rewards y el botón **Order Ahead** (Salsa Brava). "More" va en el footer y en el menú móvil.
+- Fondo Chile Serrano. **Logo al centro** (versión crema), como el letrero de la fachada; a la izquierda Menu · Tacos · Quesabirria, a la derecha Visit · Rewards · **More ▾** (desplegable con Burritos & More, Drinks, Our Story, Gift Cards, FAQ y Contact) y el botón **Order Ahead** (Salsa Brava). En móvil, "More" va en el menú móvil y en el footer.
 - Debajo, borde de toldo festoneado en Chile Serrano (ver mockup v2).
-- Al hacer scroll se encoge a 72px y el logo baja a 56px. En móvil: logo a la izquierda + Order Ahead; Directions vive en la barra fija.
+- Logo centrado en la barra (mismo espacio arriba y abajo). Al hacer scroll se encoge a 72px y el logo baja a 56px. En móvil: logo a la izquierda + Order Ahead; Directions vive en la barra fija.
 
 #### Modal de pedido (aparece al dar clic en "Order Ahead" del header, **no** al cargar la página)
 - **Título:** Order ahead. Skip the line.

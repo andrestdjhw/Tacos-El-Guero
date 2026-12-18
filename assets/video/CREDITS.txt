@@ -1,2 +1,5 @@
 Video y póster de stock (Envato Elements, licencia de 828).
 quesabirria-dip.mp4 / quesabirria-dip-poster.webp: recorte de stock-quesabirria-cheese-pull.mp4 (seg. 3.5–7.2, 720×960, sin audio).
+tortilla-masa.mp4 / tortilla-masa-poster.webp: recorte de TheMasa.mp4 (biblioteca de medios), seg. 6.0–10.0, 1280×720, sin audio.
+tortilla-press.mp4 / tortilla-press-poster.webp: recorte de PressedInOurKitchen.mov, seg. 4.0–8.0, 1280×720, sin audio.
+tortilla-comal.mp4 / tortilla-comal-poster.webp: recorte de OffTheComal.mp4, seg. 0.0–4.0, 1280×720, sin audio.

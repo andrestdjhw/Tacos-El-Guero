@@ -19,6 +19,17 @@ function teg_nav() {
       array('label' => 'Visit', 'url' => home_url('/visit/')),
       array('label' => 'Rewards', 'url' => home_url('/rewards/')),
     ),
+    // Desplegable "More" del navbar de escritorio (a la derecha, después de Rewards).
+    'dropdown' => array_values(array_filter(array(
+      array('label' => 'Burritos & More', 'url' => home_url('/burritos-and-more/')),
+      array('label' => 'Drinks', 'url' => home_url('/drinks/')),
+      array('label' => 'Our Story', 'url' => home_url('/our-story/')),
+      array('label' => 'Gift Cards', 'url' => home_url('/rewards/#gift-cards')),
+      // TODO: [CONFIRMAR que se aceptan pedidos grandes] antes de mostrar Groups.
+      teg_is_confirmed('groups') ? array('label' => 'Groups', 'url' => home_url('/groups/')) : null,
+      array('label' => 'FAQ', 'url' => home_url('/faq/')),
+      array('label' => 'Contact', 'url' => home_url('/contact/')),
+    ))),
     'more'  => array(
       array('label' => 'Our Story', 'url' => home_url('/our-story/')),
       array('label' => 'Drinks', 'url' => home_url('/drinks/')),

@@ -230,6 +230,7 @@
     background:
       radial-gradient(circle at 30px 30px, #fff 7px, transparent 7.5px) 0 0 / 60px 60px,
       radial-gradient(circle at 0 0, #fff 3px, transparent 3.5px) 0 0 / 60px 60px;
+    background-position-y: var(--dots-y, 0px); /* lo mueve src/lib/motion.js al hacer scroll */
   }
 }
 
@@ -301,6 +302,12 @@
   }
 }
 
+/* Ancho del contenido: 1240px como mínimo y, en pantallas más anchas, márgenes laterales
+   44% menores que con 1240px fijos (margen = 0.56 × (viewport − 1240) / 2). */
+:root {
+  --teg-container: max(1240px, calc(44vw + 694px));
+}
+
 /* Barra de administración de WordPress (solo con sesión iniciada): el header sticky, los chips
    del menú y el menú móvil se recorren su alto para no quedar tapados. En pantallas de 600px o
    menos WordPress la deja desplazarse con la página, así que ahí no se compensa. */
@@ -321,6 +328,74 @@ body.admin-bar {
   }
 }
 
+/* Estampados del manual (biblioteca de medios: Prints-06 rojo, Prints-07 verde, Prints-08 ocre),
+   en assets/img/prints. No son mosaicos, así que cubren la sección completa. Llevan un velo del
+   color de la sección para que el texto se lea; .print-light lo deja más transparente.
+   La imagen solo se pide cuando la sección se acerca a la pantalla (data-print-on, src/index.js)
+   y se desplaza un poco al hacer scroll (--print-y, src/lib/motion.js). */
+.print-red,
+.print-green,
+.print-ochre {
+  --print-veil: 86%;
+  background-size: cover;
+  background-position: center var(--print-y, 50%); /* en %: se mueve sin dejar huecos */
+}
+.print-light {
+  --print-veil: 30%;
+}
+.print-red[data-print-on] {
+  background-image: linear-gradient(color-mix(in srgb, var(--color-salsa) var(--print-veil), transparent), color-mix(in srgb, var(--color-salsa) var(--print-veil), transparent)), url("../assets/img/prints/print-red-960.webp");
+}
+.print-green[data-print-on] {
+  background-image: linear-gradient(color-mix(in srgb, var(--color-serrano) var(--print-veil), transparent), color-mix(in srgb, var(--color-serrano) var(--print-veil), transparent)), url("../assets/img/prints/print-green-960.webp");
+}
+.print-ochre[data-print-on] {
+  background-image: linear-gradient(color-mix(in srgb, var(--color-maiz) var(--print-veil), transparent), color-mix(in srgb, var(--color-maiz) var(--print-veil), transparent)), url("../assets/img/prints/print-ochre-960.webp");
+}
+@media (min-width: 768px) {
+  .print-red[data-print-on] {
+    background-image: linear-gradient(color-mix(in srgb, var(--color-salsa) var(--print-veil), transparent), color-mix(in srgb, var(--color-salsa) var(--print-veil), transparent)), url("../assets/img/prints/print-red-1920.webp");
+  }
+  .print-green[data-print-on] {
+    background-image: linear-gradient(color-mix(in srgb, var(--color-serrano) var(--print-veil), transparent), color-mix(in srgb, var(--color-serrano) var(--print-veil), transparent)), url("../assets/img/prints/print-green-1920.webp");
+  }
+  .print-ochre[data-print-on] {
+    background-image: linear-gradient(color-mix(in srgb, var(--color-maiz) var(--print-veil), transparent), color-mix(in srgb, var(--color-maiz) var(--print-veil), transparent)), url("../assets/img/prints/print-ochre-1920.webp");
+  }
+}
+
+/* Nada que se mueva o rote (animaciones, stickers) puede ensanchar la página. "clip" no crea
+   un contenedor de scroll, así que el header sticky sigue funcionando. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Cenefas que se desplazan al hacer scroll: --drift lo anima src/lib/motion.js. */
+.awning,
+.papel,
+.talavera {
+  background-position-x: var(--drift, 0px);
+}
+
+/* Ilustraciones animadas (src/lib/motion.js): se mecen solas todo el tiempo. Usa la propiedad
+   translate para no chocar con el transform que mueve GSAP ni con el rotate de Tailwind. */
+[data-m="illu"] {
+  animation: teg-bob 3.2s ease-in-out infinite alternate;
+}
+[data-m="illu"]:nth-of-type(2n) {
+  animation-duration: 3.9s;
+  animation-delay: -1.2s;
+}
+[data-m="illu"]:nth-of-type(3n) {
+  animation-duration: 2.7s;
+  animation-delay: -0.6s;
+}
+@keyframes teg-bob {
+  from { translate: 0 0; }
+  to { translate: 0 -12px; }
+}
+
 /* Contenido del header antes de que monte React: reserva el alto (evita CLS). */
 #teg-header:empty {
   min-height: 96px;
@@ -328,7 +403,7 @@ body.admin-bar {
 }
 @media (min-width: 1024px) {
   #teg-header:empty {
-    min-height: 168px;
+    min-height: 188px;
   }
 }
 

@@ -13,7 +13,7 @@ get_template_part('template-parts/page-hero', null, array(
 ));
 ?>
 
-<section class="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:px-10 lg:py-[90px]" aria-label="Contact">
+<section class="mx-auto grid max-w-(--teg-container) gap-10 px-5 py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:px-10 lg:py-[90px]" aria-label="Contact">
   <div class="relative rounded-2xl border-[3px] border-comal bg-masa p-6 shadow-[10px_10px_0_var(--color-comal)] sm:p-9">
     <div id="teg-contact-form" data-form="contact">
       <noscript>

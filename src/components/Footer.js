@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { TEG, link, externalProps, track, formatRange } from "../lib/teg"
 import { Flor, SocialLinks } from "./Icons"
 
@@ -7,12 +7,17 @@ export default function Footer() {
   const ext = externalProps()
   const year = new Date().getFullYear()
 
+  // Avisa a las animaciones (src/lib/motion.js) que el footer ya está en la página.
+  useEffect(() => {
+    window.dispatchEvent(new Event("teg:footer-ready"))
+  }, [])
+
   return (
     <>
       <div className="awning rotate-180" aria-hidden="true" />
-      <footer className="bg-serrano text-center text-masa">
+      <footer className="print-green bg-serrano text-center text-masa">
         <div className="talavera" aria-hidden="true" />
-        <div className="mx-auto max-w-[1240px] px-5 pb-8 pt-12 lg:px-10">
+        <div className="mx-auto max-w-(--teg-container) px-5 pb-8 pt-12 lg:px-10">
           {/* Logo principal en Masa Madre (assets/img/brand). TODO: [PENDIENTE logo en vector] usar el SVG si llega. */}
           <img src={TEG.logo?.masa} alt="Tacos El Güero" width="720" height="401" loading="lazy" className="mx-auto h-[120px] w-auto lg:h-[140px]" />
           <p className="mb-7 mt-3 font-display text-[28px] font-extrabold uppercase text-maiz">Homemade tortillas. Real tacos.</p>

@@ -21,8 +21,8 @@ $crumbs = array(
 
 $title_size = $long_title ? 'text-[44px] lg:text-[72px]' : 'text-[56px] lg:text-[96px]';
 ?>
-<section class="dots-bg relative -mt-[26px] overflow-hidden bg-salsa pt-[26px] text-masa">
-  <div class="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-14 pt-10 lg:px-10 lg:pb-20 lg:pt-14 <?php echo $photo ? 'lg:grid-cols-[1.15fr_1fr]' : ''; ?>">
+<section class="print-red relative -mt-[26px] overflow-hidden bg-salsa pt-[26px] text-masa" data-page-hero>
+  <div class="relative mx-auto grid max-w-(--teg-container) items-center gap-10 px-5 pb-14 pt-10 lg:px-10 lg:pb-20 lg:pt-14 <?php echo $photo ? 'lg:grid-cols-[1.15fr_1fr]' : ''; ?>">
     <div>
       <nav aria-label="Breadcrumb" class="eyebrow text-[14px] text-maiz">
         <ol class="flex flex-wrap items-center gap-2">

@@ -9,6 +9,7 @@ Lee `BRIEF.md`. El copy en inglés es final: úsalo **literal**, sin reescribirl
 - Menú y precios: `data/menu.json` (helpers `teg_price()`, `teg_item()`, `teg_item_link()` en `inc/helpers.php`).
 - SEO (meta, OG, JSON-LD): `inc/seo.php`. Navegación y FAQ: `inc/content.php`.
 - React lee los datos de `window.TEG` (se arma en `functions.php`).
+- Animaciones: `src/lib/motion.js` (GSAP + ScrollTrigger + SplitText). Funcionan por reglas (h2.t-display, tarjetas, ilustraciones, fotos, cenefas…), así que las páginas nuevas se animan solas. `data-no-motion` excluye un bloque; `data-m-stagger` anima sus hijos en cascada. Respetan `prefers-reduced-motion`.
 
 ## Comandos
 - `npm start` — compila JS y Tailwind en modo watch.

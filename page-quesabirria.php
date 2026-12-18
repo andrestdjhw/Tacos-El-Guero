@@ -22,7 +22,7 @@ get_template_part('template-parts/page-hero', null, array(
 <!-- ============ VIDEO / FOTO + HOW TO EAT IT ============ -->
 <div class="papel" aria-hidden="true"></div>
 <section class="bg-comal text-masa" aria-labelledby="how-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-[minmax(0,520px)_1fr] lg:gap-20 lg:px-10 lg:py-[100px]">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-12 px-5 py-16 lg:grid-cols-[minmax(0,520px)_1fr] lg:gap-20 lg:px-10 lg:py-[100px]">
     <?php
     // TODO: [PENDIENTE video 11 / foto 1] quesabirria-dip.mp4 (vertical, 10–15 s) o la foto del queso estirándose.
     // El video no hace autoplay en móvil (BRIEF 11.2): usar poster + controles.
@@ -52,17 +52,17 @@ get_template_part('template-parts/page-hero', null, array(
 <div class="papel" aria-hidden="true"></div>
 
 <!-- ============ THREE WAYS ============ -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[100px]" aria-labelledby="ways-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[100px]" aria-labelledby="ways-title">
   <h2 id="ways-title" class="t-display text-center text-[44px] text-serrano lg:text-[68px]">Three ways to get your birria</h2>
   <ul class="mt-12 grid gap-7 lg:grid-cols-3">
     <?php
     // Descripciones propias de esta página (BRIEF 4.4); las de 4.2 viven en menu.json.
     $ways = array(
-      array('quesabirria-consome', 'Three tacos, one cup of consomé. The classic.', 'ic-birria.png'),
-      array('pizza-birria', 'Birria and cheese in a pizza-size tortilla. Built for sharing (and for the camera).', 'ic-quesadilla.png'),
-      array('quesabirria-side', 'One taco on the side of anything else.', 'ic-taco.png'),
+      array('quesabirria-consome', 'Three tacos, one cup of consomé. The classic.', 'ilustraciones/quesabirria.webp'),
+      array('pizza-birria', 'Birria and cheese in a pizza-size tortilla. Built for sharing (and for the camera).', 'ilustraciones/quesadilla.webp'),
+      array('quesabirria-side', 'One taco on the side of anything else.', 'ilustraciones/taco.webp'),
     );
-    // TODO: [PENDIENTE foto 4] pizza-birria-wisconsin-dells.webp; mientras, ilustraciones del manual.
+    // TODO: [PENDIENTE foto 4] pizza-birria-wisconsin-dells.webp; mientras, ilustraciones oficiales de producto.
     foreach ($ways as $i => $way) :
       $item = teg_item($way[0]); ?>
       <li class="sticker-tilt flex flex-col rounded-card border-2 border-comal bg-white p-7 shadow-[8px_8px_0_var(--color-comal)] <?php echo $i === 1 ? 'lg:-translate-y-4 lg:rotate-1' : '-rotate-1'; ?>">
@@ -82,15 +82,15 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- ============ WHAT IS BIRRIA? ============ -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano text-masa" aria-labelledby="birria-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_auto] lg:gap-20 lg:px-10 lg:py-[90px]">
+<section class="print-green bg-serrano text-masa" aria-labelledby="birria-title">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_auto] lg:gap-20 lg:px-10 lg:py-[90px]">
     <div>
       <h2 id="birria-title" class="t-display text-[52px] text-maiz lg:text-[76px]">What is birria?</h2>
       <!-- TODO: [CONFIRMAR receta: res, chiles, tiempo] -->
       <p class="mt-5 max-w-[640px] text-[19px]">Birria is beef slow-braised with dried chiles and spices until it pulls apart. The braising liquid becomes the consomé. Put the beef and cheese in a tortilla, crisp it up, and you've got quesabirria.</p>
       <div class="mt-8"><?php echo $order_btn(); ?></div>
     </div>
-    <img class="mx-auto h-[200px] w-auto rotate-6 drop-shadow-[6px_8px_0_rgba(0,0,0,0.3)] lg:h-[260px]" src="<?php echo esc_url(teg_img('ic-consome.png')); ?>" alt="" loading="lazy">
+    <img class="mx-auto h-[200px] w-auto rotate-6 drop-shadow-[6px_8px_0_rgba(0,0,0,0.3)] lg:h-[260px]" src="<?php echo esc_url(teg_img('ilustraciones/consome.webp')); ?>" alt="" loading="lazy">
   </div>
 </section>
 <div class="awning" aria-hidden="true"></div>
@@ -124,7 +124,7 @@ get_template_part('template-parts/faq-list', null, array(
 ?>
 
 <!-- Links internos (BRIEF 11.1) -->
-<div class="mx-auto -mt-6 flex max-w-[1240px] flex-col justify-center gap-3.5 px-5 pb-16 sm:flex-row lg:px-10">
+<div class="mx-auto -mt-6 flex max-w-(--teg-container) flex-col justify-center gap-3.5 px-5 pb-16 sm:flex-row lg:px-10">
   <a class="btn btn-line btn-sm text-serrano" href="<?php echo esc_url(home_url('/tacos/')); ?>">Meet the Cuts</a>
   <a class="btn btn-line btn-sm text-serrano" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
   <a class="btn btn-line btn-sm text-serrano" href="<?php echo esc_url(home_url('/visit/')); ?>">Get Directions</a>

@@ -7,6 +7,7 @@ import TacoBuilder from "./components/TacoBuilder"
 import ContactForm from "./components/ContactForm"
 import CookieConsent from "./components/CookieConsent"
 import { track, hoursToday, todayIndex } from "./lib/teg"
+import { initMotion } from "./lib/motion"
 
 /** Monta un componente de React en el elemento indicado, si existe en la página. */
 function mount(selector, render) {
@@ -60,12 +61,21 @@ document.querySelectorAll("[data-open-today]").forEach(el => {
 })
 
 // Horario por día (Visit): resalta el día de hoy.
-// Videos en bucle: quietos (póster) si el usuario pidió menos movimiento.
+// Videos en bucle: quietos (póster) si el usuario pidió menos movimiento; si no, solo corren
+// mientras están a la vista (ahorra batería y CPU con varios videos en la misma página).
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelectorAll("video[data-teg-video]").forEach(video => {
     video.removeAttribute("autoplay")
     video.pause()
   })
+} else if ("IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {})
+      else target.pause()
+    })
+  })
+  document.querySelectorAll("video[data-teg-video]").forEach(video => videoObserver.observe(video))
 }
 
 document.querySelectorAll("[data-day]").forEach(el => {
@@ -124,3 +134,23 @@ if (spy && "IntersectionObserver" in window) {
   )
   document.querySelectorAll("[data-spy-section]").forEach(section => observer.observe(section))
 }
+
+// Estampados de fondo (.print-*): la imagen se pide cuando la sección está a 800px de la vista.
+const printObserver =
+  "IntersectionObserver" in window &&
+  new IntersectionObserver(
+    entries =>
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return
+        target.dataset.printOn = ""
+        printObserver.unobserve(target)
+      }),
+    { rootMargin: "800px 0px" }
+  )
+const watchPrints = (root = document) =>
+  root.querySelectorAll(".print-red, .print-green, .print-ochre").forEach(el => (printObserver ? printObserver.observe(el) : (el.dataset.printOn = "")))
+watchPrints()
+window.addEventListener("teg:footer-ready", () => watchPrints(document.getElementById("teg-footer")))
+
+// Animaciones al hacer scroll (GSAP). Se apagan con prefers-reduced-motion.
+initMotion()

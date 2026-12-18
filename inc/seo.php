@@ -147,6 +147,7 @@ function teg_restaurant_schema() {
 
   $same_as = array_values(array_filter(array(
     teg('social.facebook'),
+    teg('social.google'),
     teg('social.instagram'),
     teg('social.tiktok'),
   )));

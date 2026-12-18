@@ -10,7 +10,7 @@ if (!$faqs) {
   return;
 }
 ?>
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="<?php echo esc_attr($id); ?>-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="<?php echo esc_attr($id); ?>-title">
   <h2 id="<?php echo esc_attr($id); ?>-title" class="t-display mb-10 text-center text-[40px] text-serrano lg:text-[58px]"><?php echo esc_html($title); ?></h2>
   <div class="grid gap-5 lg:grid-cols-2">
     <?php foreach ($faqs as $faq) : ?>

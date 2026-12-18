@@ -11,8 +11,8 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 ?>
 
 <!-- ============ HERO A · PLATO ============ -->
-<section class="dots-bg relative -mt-[26px] overflow-hidden bg-salsa pt-[26px] text-white">
-  <div class="relative mx-auto grid max-w-[1240px] items-center gap-5 px-5 pt-8 lg:min-h-[660px] lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pt-0">
+<section class="dots-bg relative -mt-[26px] overflow-hidden bg-salsa pt-[26px] text-white" data-home-hero>
+  <div class="relative mx-auto grid max-w-(--teg-container) items-center gap-5 px-5 pt-8 lg:min-h-[660px] lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pt-0">
     <div class="relative z-10">
       <p class="eyebrow text-maiz" data-intro style="--i:0">231 Broadway · Wisconsin Dells</p>
       <h1 data-intro style="--i:1" class="t-display mb-5 mt-3.5 text-[62px] text-masa sm:text-[84px] xl:text-[118px]">
@@ -28,7 +28,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
     </div>
 
     <div data-intro style="--i:2" class="relative mx-auto my-8 size-[330px] sm:size-[440px] lg:my-0 lg:-mb-[120px] lg:-mr-[60px] lg:ml-auto lg:size-[600px] lg:self-end">
-      <div class="absolute inset-0 overflow-hidden rounded-full border-[12px] border-masa shadow-[0_0_0_6px_var(--color-comal),14px_18px_0_6px_rgba(26,25,25,0.35)] lg:border-[16px]">
+      <div data-plate class="absolute inset-0 overflow-hidden rounded-full border-[12px] border-masa shadow-[0_0_0_6px_var(--color-comal),14px_18px_0_6px_rgba(26,25,25,0.35)] lg:border-[16px]">
         <?php
         // TODO: [PENDIENTE foto 1b] tacos-plate-top-view-wisconsin-dells.webp (cenital, recorte circular).
         // Alt: "Quesabirria tacos with melted cheese and a cup of birria consomé at Tacos El Güero in Wisconsin Dells"
@@ -43,9 +43,9 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
         ));
         ?>
       </div>
-      <img class="absolute -left-5 top-[60px] w-[90px] -rotate-[14deg] drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:-left-[70px] lg:w-[150px]" src="<?php echo esc_url(teg_img('ic-lime.png')); ?>" alt="" width="254" height="200">
-      <img class="absolute -top-[30px] right-0 w-[80px] rotate-12 drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:right-10 lg:w-[130px]" src="<?php echo esc_url(teg_img('ic-consome.png')); ?>" alt="" width="260" height="220">
-      <img class="absolute -left-10 bottom-[170px] hidden w-[140px] rotate-[8deg] drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:block" src="<?php echo esc_url(teg_img('ic-guac.png')); ?>" alt="" width="250" height="240">
+      <img class="absolute -left-5 top-[60px] w-[90px] -rotate-[14deg] drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:-left-[70px] lg:w-[150px]" src="<?php echo esc_url(teg_img('ilustraciones/lime-chile.webp')); ?>" alt="" width="640" height="596">
+      <img class="absolute -top-[30px] right-0 w-[80px] rotate-12 drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:right-10 lg:w-[130px]" src="<?php echo esc_url(teg_img('ilustraciones/consome.webp')); ?>" alt="" width="640" height="465">
+      <img class="absolute -left-10 bottom-[170px] hidden w-[140px] rotate-[8deg] drop-shadow-[4px_5px_0_rgba(26,25,25,0.35)] lg:block" src="<?php echo esc_url(teg_img('ilustraciones/molcajete.webp')); ?>" alt="" width="640" height="585">
       <div class="price-sticker absolute -left-2.5 bottom-10 size-[104px] lg:bottom-[150px] lg:left-[60px] lg:size-[170px]">
         <span class="font-display text-xs font-bold tracking-[0.12em] lg:text-[17px]">TACOS</span>
         <span class="font-display text-[34px] font-extrabold leading-[0.85] lg:text-[58px]"><?php echo esc_html($taco_price); ?></span>
@@ -56,7 +56,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 </section>
 
 <!-- ============ PLACA DE CONFIANZA ============ -->
-<div class="relative z-10 mx-4 -mt-[30px] grid grid-cols-2 rounded-2xl border-[3px] border-comal bg-masa shadow-sticker lg:mx-auto lg:mt-10 lg:max-w-[1100px] lg:grid-cols-4">
+<div data-m-stagger class="relative z-10 mx-4 -mt-[30px] grid grid-cols-2 rounded-2xl border-[3px] border-comal bg-masa shadow-sticker lg:mx-auto lg:mt-10 lg:max-w-[1100px] lg:grid-cols-4">
   <?php
   $trust = array(
     array('Homemade tortillas', 'Made fresh in our kitchen, every day.'),
@@ -77,7 +77,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 </div>
 
 <!-- ============ RESEÑAS (tickets) ============ -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="reviews-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="reviews-title">
   <div class="mb-11 text-center">
     <p class="eyebrow text-salsa-deep">Real reviews from Google</p>
     <h2 id="reviews-title" class="t-display mt-2 text-[40px] text-serrano lg:text-[64px]">The locals already know.<br>Now you do too.</h2>
@@ -109,7 +109,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 </section>
 
 <!-- ============ PICK YOUR TACO (menú impreso) ============ -->
-<section class="bg-serrano py-12 lg:pb-[100px] lg:pt-[90px]" aria-labelledby="pick-title">
+<section class="print-green print-light bg-serrano py-12 lg:pb-[100px] lg:pt-[90px]" aria-labelledby="pick-title">
   <div class="relative mx-3 max-w-[1080px] rounded-md border-[3px] border-salsa bg-masa px-5 pb-8 pt-10 shadow-[0_18px_0_rgba(0,0,0,0.25)] outline-[10px] -outline-offset-[16px] outline-masa lg:mx-auto lg:px-16 lg:pb-12 lg:pt-14 lg:-outline-offset-[26px]">
     <div class="mb-8 text-center">
       <p class="eyebrow text-serrano">Every cut. No shortcuts.</p>
@@ -145,7 +145,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <div class="awning" aria-hidden="true"></div>
 
 <!-- ============ HOMEMADE, EVERY DAY ============ -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[100px]" aria-labelledby="tortilla-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[100px]" aria-labelledby="tortilla-title">
   <div class="mb-11 grid items-end gap-4 lg:grid-cols-2 lg:gap-[60px]">
     <h2 id="tortilla-title" class="t-display text-[56px] text-serrano lg:text-[80px]">Homemade tortillas.<br><span class="text-salsa">Every single day.</span></h2>
     <p class="text-[19px]">Everyone says "authentic." We'd rather show you. Every corn tortilla at Tacos El Güero is homemade, made fresh every day in our kitchen on Broadway. It's the first thing you'll taste and the reason people come back.</p>
@@ -154,13 +154,14 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
   <ol class="grid gap-5 lg:grid-cols-[1.3fr_1fr_1fr]">
     <?php
     $steps = array(
-      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa', 'stock-corn-masa', 'Hands kneading corn masa in a clay bowl'),
-      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa', 'stock-tortilla-press', 'Hands pressing a corn tortilla by hand'),
-      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal', 'stock-tortillas-comal', 'Corn tortillas cooking on a flat griddle'),
+      // Videos de stock (Envato), 4 s en bucle; el póster es su primer cuadro.
+      array('The masa', 'Fresh corn masa, every morning.', 'FOTO 2a · La masa', 'tortilla-masa', 'Hands kneading dough in a bowl'),
+      array('Pressed in our kitchen', 'Fresh, every day.', 'FOTO 2b · Manos y prensa', 'tortilla-press', 'Hand pressing dough flat on a clay comal'),
+      array('Off the comal', 'Straight to your taco.', 'FOTO 2c · Tortillas en el comal', 'tortilla-comal', 'Corn tortillas cooking on a flat griddle'),
     );
     foreach ($steps as $i => $step) : ?>
       <li>
-        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]', false, array('media' => $step[3], 'alt' => $step[4], 'stock' => true, 'sizes' => '(min-width: 1024px) 560px, 100vw')); ?>
+        <?php teg_photo_placeholder($step[2], 'h-[230px] rounded-card lg:h-[360px]', false, array('video' => $step[3] . '.mp4', 'poster' => 'stock/' . $step[3] . '-poster.webp', 'alt' => $step[4], 'stock' => true)); ?>
         <h3 class="mt-4 flex items-center gap-3 font-display text-[28px] font-extrabold uppercase">
           <span class="inline-flex size-[38px] items-center justify-center rounded-full border-2 border-comal bg-maiz text-xl"><?php echo $i + 1; ?></span>
           <?php echo esc_html($step[0]); ?>
@@ -174,7 +175,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <!-- ============ QUESABIRRIA ============ -->
 <div class="papel" aria-hidden="true"></div>
 <section class="bg-comal text-masa" aria-labelledby="birria-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-8 px-5 py-16 lg:grid-cols-[1fr_minmax(0,480px)_1fr] lg:px-10 lg:py-[100px]">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-8 px-5 py-16 lg:grid-cols-[1fr_minmax(0,480px)_1fr] lg:px-10 lg:py-[100px]">
     <div>
       <p class="eyebrow text-rosa">The one everybody films</p>
       <h2 id="birria-title" class="t-display mb-5 mt-2.5 text-[56px] text-maiz lg:text-[80px]">Quesa&shy;birria</h2>
@@ -227,24 +228,24 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <div class="papel" aria-hidden="true"></div>
 
 <!-- ============ NOT A TACO PERSON TODAY? ============ -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 text-center lg:px-10 lg:py-[90px]" aria-labelledby="more-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 text-center lg:px-10 lg:py-[90px]" aria-labelledby="more-title">
   <h2 id="more-title" class="t-display text-[40px] text-serrano lg:text-[58px]">Not a taco person today?</h2>
   <p class="mb-10 mt-2">Same meats, more ways. Easy wins for the kids, too.</p>
   <ul class="grid grid-cols-2 gap-5 lg:grid-cols-5">
     <?php
     $more = array(
-      array('quesadilla', 'Quesadilla', 'ic-quesadilla.png', 'Cheese-only ' . teg_price('quesadilla-queso') . '. Kid-approved.', ''),
-      array('burrito', 'Burrito', 'ic-taco.png', 'Or a bowl, no tortilla needed.', '-scale-x-100'),
-      array('guac-chips', 'Guac & Chips', 'ic-guac.png', 'Fresh guacamole, crispy chips.', ''),
-      array('sope', 'Sope', 'ic-consome.png', 'Thick homemade masa base.', ''),
-      array('specialty-fries', 'Specialty Fries', 'ic-lime.png', 'Meat, cheese, sour cream, guac.', ''),
+      array('quesadilla', 'Quesadilla', 'ilustraciones/quesadilla.webp', 'Cheese-only ' . teg_price('quesadilla-queso') . '. Kid-approved.', ''),
+      array('burrito', 'Burrito', 'ilustraciones/burrito.webp', 'Or a bowl, no tortilla needed.', ''),
+      array('guac-chips', 'Guac & Chips', 'ilustraciones/molcajete.webp', 'Fresh guacamole, crispy chips.', ''),
+      array('sope', 'Sope', 'ilustraciones/sopes.webp', 'Thick homemade masa base.', ''),
+      array('specialty-fries', 'Specialty Fries', 'ilustraciones/fries.webp', 'Meat, cheese, sour cream, guac.', ''),
     );
-    // TODO: [PENDIENTE] ilustraciones SVG del manual para cada platillo (hoy son recortes del mockup).
+    // Ilustraciones oficiales de producto (assets/img/ilustraciones, de la biblioteca de medios).
     foreach ($more as $i => $row) : ?>
       <li class="<?php echo $i === 4 ? 'col-span-2 lg:col-span-1' : ''; ?>">
         <a class="group block" href="<?php echo esc_url(home_url('/burritos-and-more/')); ?>">
           <img class="mx-auto h-[100px] w-auto transition-transform duration-200 group-hover:rotate-3 lg:h-[120px] <?php echo esc_attr($row[4]); ?>" src="<?php echo esc_url(teg_img($row[2])); ?>" alt="" loading="lazy">
-          <h3 class="mt-2 font-display text-2xl font-extrabold uppercase leading-none"><?php echo esc_html($row[1]); ?></h3>
+          <h3 class="mt-4 font-display text-2xl font-extrabold uppercase leading-none"><?php echo esc_html($row[1]); ?></h3>
           <span class="font-display text-xl font-bold text-salsa-deep"><?php echo esc_html(teg_price($row[0])); ?></span>
           <small class="mt-1 block text-[13.5px] leading-tight text-[#5d5548]"><?php echo esc_html($row[3]); ?></small>
         </a>
@@ -291,7 +292,7 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 </section>
 
 <!-- ============ QUICK ANSWERS ============ -->
-<section class="mx-auto max-w-[1240px] px-5 pb-16 pt-16 lg:px-10 lg:pb-[90px] lg:pt-[100px]" aria-labelledby="faq-title">
+<section class="mx-auto max-w-(--teg-container) px-5 pb-16 pt-16 lg:px-10 lg:pb-[90px] lg:pt-[100px]" aria-labelledby="faq-title">
   <h2 id="faq-title" class="t-display mb-10 text-center text-[40px] text-serrano lg:text-[58px]">Quick answers</h2>
   <div class="grid gap-5 lg:grid-cols-2">
     <?php foreach ($home_faqs as $faq) : ?>
@@ -305,8 +306,8 @@ $home_faqs  = teg_faqs_pick(array('order', 'tortillas', 'price', 'kids'));
 <?php teg_faq_schema($home_faqs); ?>
 
 <!-- ============ REWARDS ============ -->
-<section class="bg-maiz" aria-labelledby="rewards-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-20">
+<section class="print-ochre bg-maiz" aria-labelledby="rewards-title">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-20">
     <div>
       <h2 id="rewards-title" class="t-display text-[46px] lg:text-[68px]">Earn tacos while you eat tacos.</h2>
       <p class="mb-6 mt-3 text-lg">Join Tacos El Güero Rewards and earn points every time you order, in person or online.</p>

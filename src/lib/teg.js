@@ -22,6 +22,14 @@ export function withUtm(url, campaign) {
   return u.toString()
 }
 
+/** Servicios de delivery con link en inc/config.php (links.doordash, links.ubereats). */
+export function deliveryServices() {
+  return [
+    { key: "doordash", label: "DoorDash" },
+    { key: "ubereats", label: "Uber Eats" },
+  ].filter(s => TEG.links?.[s.key])
+}
+
 /** En escritorio abre en pestaña nueva; en móvil, en la misma (BRIEF 4.0). */
 export function externalProps() {
   const mobile = window.matchMedia("(max-width: 767px)").matches

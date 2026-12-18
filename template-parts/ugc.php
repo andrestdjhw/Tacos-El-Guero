@@ -7,7 +7,7 @@ $handle = teg('social.instagram_handle');
 ?>
 <section class="relative overflow-hidden" aria-labelledby="ugc-title">
   <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-10 -translate-x-1/2 whitespace-nowrap font-display text-[110px] font-extrabold leading-none text-salsa/[0.08] lg:text-[220px]">#TACOSELGUERO</div>
-  <div class="relative mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]">
+  <div class="relative mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]">
     <h2 id="ugc-title" class="t-display text-[40px] text-serrano lg:text-[58px]">Show us the cheese pull.</h2>
     <p class="mb-8 mt-1.5">
       <?php if ($handle) : ?>

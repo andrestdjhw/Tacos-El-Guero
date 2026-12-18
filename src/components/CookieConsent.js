@@ -53,6 +53,12 @@ export default function CookieConsent() {
     if (view === "settings") panelRef.current?.querySelector("input")?.focus()
   }, [view])
 
+  // Avisa si el aviso está abierto (el flotante de delivery comparte la esquina inferior izquierda).
+  useEffect(() => {
+    window.tegCookieOpen = view !== "hidden"
+    window.dispatchEvent(new CustomEvent("teg:cookie-banner", { detail: { open: view !== "hidden" } }))
+  }, [view])
+
   const choose = (a, d) => {
     setConsent(saveConsent(a, d))
     setView("hidden")

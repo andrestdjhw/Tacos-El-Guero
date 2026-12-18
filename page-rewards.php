@@ -16,8 +16,8 @@ get_template_part('template-parts/page-hero', null, array(
 ?>
 
 <!-- ============ REWARDS ============ -->
-<section class="bg-maiz" aria-labelledby="rewards-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]">
+<section class="print-ochre bg-maiz" aria-labelledby="rewards-title">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]">
     <div>
       <h2 id="rewards-title" class="t-display text-[46px] lg:text-[72px]">Earn tacos while you eat tacos</h2>
       <!-- TODO: [CONFIRMAR: cómo se ganan y canjean puntos en Toast]. No publicar reglas hasta confirmarlas. -->
@@ -29,7 +29,7 @@ get_template_part('template-parts/page-hero', null, array(
 </section>
 
 <!-- ============ GIFT CARDS ============ -->
-<section id="gift-cards" class="scroll-mt-[calc(var(--teg-admin-bar)+120px)] mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]" aria-labelledby="gift-title">
+<section id="gift-cards" class="scroll-mt-[calc(var(--teg-admin-bar)+120px)] mx-auto grid max-w-(--teg-container) items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-[60px] lg:px-10 lg:py-[100px]" aria-labelledby="gift-title">
   <!-- Tarjeta de regalo ilustrada (no es la tarjeta real de Toast). -->
   <div class="order-2 lg:order-1" aria-hidden="true">
     <div class="sticker-tilt relative mx-auto aspect-[1.6] w-full max-w-[500px] rotate-3 overflow-hidden rounded-[22px] border-[3px] border-comal bg-serrano shadow-[12px_12px_0_var(--color-comal)]">
@@ -50,8 +50,8 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- Links internos (BRIEF 11.1) -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano">
-  <div class="mx-auto flex max-w-[1240px] flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
+<section class="print-green bg-serrano">
+  <div class="mx-auto flex max-w-(--teg-container) flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
     <a class="btn btn-salsa" href="<?php echo esc_url(teg_link('order', 'rewards_page')); ?>"<?php echo teg_track_attrs('order_click', 'rewards_page'); ?>>Order Ahead <?php echo teg_flor(); ?></a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/visit/')); ?>">Get Directions</a>

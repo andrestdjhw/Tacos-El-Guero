@@ -21,8 +21,8 @@ get_template_part('template-parts/faq-list', null, array(
 
 <!-- Contacto y links internos (BRIEF 11.1) -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano">
-  <div class="mx-auto flex max-w-[1240px] flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
+<section class="print-green bg-serrano">
+  <div class="mx-auto flex max-w-(--teg-container) flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
     <a class="btn btn-salsa" href="tel:<?php echo esc_attr(teg('phone_tel')); ?>" data-track="phone_click" data-location="faq_page">Call Us · <?php echo esc_html(teg('phone')); ?></a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/visit/')); ?>">Get Directions</a>

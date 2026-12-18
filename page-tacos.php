@@ -24,7 +24,7 @@ get_template_part('template-parts/page-hero', null, array(
 ?>
 
 <!-- ============ PICK YOUR CUT ============ -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="cuts-title">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]" aria-labelledby="cuts-title">
   <div class="mb-10 text-center">
     <p class="eyebrow text-salsa-deep">Every cut. No shortcuts.</p>
     <h2 id="cuts-title" class="t-display mt-2 text-[48px] text-serrano lg:text-[72px]">Pick your cut</h2>
@@ -38,7 +38,7 @@ get_template_part('template-parts/page-hero', null, array(
     foreach ($cuts as $i => $cut) : ?>
       <li id="<?php echo esc_attr($cut['id']); ?>" class="sticker-tilt flex items-center gap-4 rounded-card border-2 border-comal bg-white p-4 shadow-[6px_6px_0_var(--color-comal)] sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 <?php echo esc_attr($tilts[$i % 5]); ?>">
         <div class="flex size-[76px] shrink-0 items-center justify-center rounded-full bg-masa sm:mx-auto sm:size-[120px]">
-          <img class="h-[52px] w-auto sm:h-[84px] <?php echo $i % 2 ? '-scale-x-100' : ''; ?>" src="<?php echo esc_url(teg_img('ic-taco.png')); ?>" alt="" width="290" height="244" loading="lazy">
+          <img class="h-[52px] w-auto sm:h-[84px] <?php echo $i % 2 ? '-scale-x-100' : ''; ?>" src="<?php echo esc_url(teg_img('ilustraciones/taco.webp')); ?>" alt="" width="640" height="488" loading="lazy">
         </div>
         <div>
         <h3 class="font-display text-[26px] sm:mt-4 sm:text-center sm:text-[30px] font-extrabold uppercase leading-none text-serrano"><?php echo esc_html($cut['name']); ?></h3>
@@ -51,8 +51,8 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- ============ FIRST TIME? ============ -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano text-masa" aria-labelledby="howto-title">
-  <div class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]">
+<section class="print-green bg-serrano text-masa" aria-labelledby="howto-title">
+  <div class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]">
     <h2 id="howto-title" class="t-display text-center text-[44px] lg:text-[68px]">First time? <span class="text-maiz">Here's how to order.</span></h2>
     <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <?php
@@ -75,7 +75,7 @@ get_template_part('template-parts/page-hero', null, array(
 <div class="awning" aria-hidden="true"></div>
 
 <!-- ============ IT STARTS WITH THE TORTILLA ============ -->
-<section class="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-[100px]" aria-labelledby="tortilla-title">
+<section class="mx-auto grid max-w-(--teg-container) items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-[100px]" aria-labelledby="tortilla-title">
   <?php
   // TODO: [PENDIENTE foto 2] homemade-corn-tortillas-tacos-el-guero.webp (tortilla en la prensa / comal).
   teg_photo_placeholder('FOTO 2 · Tortillas en la prensa y el comal', 'aspect-[4/3] rounded-card', false, array('media' => 'stock-tortilla-press', 'alt' => 'Hands pressing a corn tortilla by hand', 'stock' => true));
@@ -99,7 +99,7 @@ get_template_part('template-parts/page-hero', null, array(
 <div class="papel" aria-hidden="true"></div>
 
 <!-- ============ CTA ============ -->
-<section class="mx-auto max-w-[1240px] px-5 pt-16 text-center lg:px-10 lg:pt-[90px]">
+<section class="mx-auto max-w-(--teg-container) px-5 pt-16 text-center lg:px-10 lg:pt-[90px]">
   <div class="flex flex-col justify-center gap-3.5 sm:flex-row">
     <a class="btn btn-salsa" href="<?php echo esc_url(teg_link('order', 'tacos_page')); ?>"<?php echo teg_track_attrs('order_click', 'tacos_page'); ?>>Order your tacos <?php echo teg_flor(); ?></a>
     <a class="btn btn-line text-serrano" href="<?php echo esc_url(home_url('/menu/')); ?>">See the full menu</a>

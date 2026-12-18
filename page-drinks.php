@@ -42,8 +42,8 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- Links internos (BRIEF 11.1) -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano">
-  <div class="mx-auto flex max-w-[1240px] flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
+<section class="print-green bg-serrano">
+  <div class="mx-auto flex max-w-(--teg-container) flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
     <a class="btn btn-salsa" href="<?php echo esc_url(teg_link('order', 'drinks_page')); ?>"<?php echo teg_track_attrs('order_click', 'drinks_page'); ?>>Order Ahead <?php echo teg_flor(); ?></a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu</a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/visit/')); ?>">Get Directions</a>

@@ -34,7 +34,7 @@ get_template_part('template-parts/page-hero', null, array(
 ?>
 
 <!-- ============ DATOS + MAPA ============ -->
-<section class="mx-auto grid max-w-[1240px] gap-8 px-5 py-16 lg:grid-cols-[480px_1fr] lg:gap-10 lg:px-10 lg:py-[90px]" aria-label="Address and hours">
+<section class="mx-auto grid max-w-(--teg-container) gap-8 px-5 py-16 lg:grid-cols-[480px_1fr] lg:gap-10 lg:px-10 lg:py-[90px]" aria-label="Address and hours">
   <div class="rounded-2xl border-[3px] border-comal bg-serrano p-7 text-masa shadow-[10px_10px_0_var(--color-comal)] lg:p-10">
     <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-salsa px-3.5 py-1 font-display text-base font-extrabold tracking-[0.14em] text-white data-[closed]:hidden" data-open-today<?php echo teg_hours_today() ? '' : ' data-closed'; ?>>
       <span class="size-2 rounded-full bg-white" aria-hidden="true"></span>
@@ -85,22 +85,22 @@ get_template_part('template-parts/page-hero', null, array(
 
 <!-- ============ GETTING HERE · EAT HERE · BUSY TIMES ============ -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano text-masa" aria-label="Tips for your visit">
-  <div class="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 lg:grid-cols-3 lg:gap-12 lg:px-10 lg:py-[90px]">
+<section class="print-green bg-serrano text-masa" aria-label="Tips for your visit">
+  <div class="mx-auto grid max-w-(--teg-container) gap-10 px-5 py-16 lg:grid-cols-3 lg:gap-12 lg:px-10 lg:py-[90px]">
     <div>
-      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ic-lime.png')); ?>" alt="" loading="lazy">
+      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ilustraciones/lime-chile.webp')); ?>" alt="" loading="lazy">
       <h2 class="t-display mt-5 text-[40px] text-maiz lg:text-[48px]">Getting here</h2>
       <p class="mt-3 text-[17px]">We're on Broadway, the main street downtown, between the river and the shops.</p>
       <!-- TODO: [PENDIENTE: estacionamiento recomendado y tiempo en auto desde el área de los waterparks (ej. Wisconsin Dells Pkwy). El cliente lo confirma.] -->
     </div>
     <div>
-      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ic-taco.png')); ?>" alt="" loading="lazy">
+      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ilustraciones/taco.webp')); ?>" alt="" loading="lazy">
       <h2 class="t-display mt-5 text-[40px] text-maiz lg:text-[48px]">Eat here or take it with you</h2>
       <!-- TODO: [PENDIENTE: mesas adentro/afuera] va antes de este texto. -->
       <p class="mt-3 text-[17px]">Short on time between activities? Order ahead and your food will be ready when you walk in.</p>
     </div>
     <div>
-      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ic-consome.png')); ?>" alt="" loading="lazy">
+      <img class="h-[90px] w-auto" src="<?php echo esc_url(teg_img('ilustraciones/salsa-picante.webp')); ?>" alt="" loading="lazy">
       <h2 class="t-display mt-5 text-[40px] text-maiz lg:text-[48px]">Busy times</h2>
       <!-- TODO: [CONFIRMAR horas pico con el cliente] -->
       <p class="mt-3 text-[17px]">Summer lunch rush on Broadway is real. If you're coming between noon and 2 PM in June, July or August, order ahead.</p>
@@ -118,7 +118,7 @@ get_template_part('template-parts/page-hero', null, array(
 <?php endif; ?>
 
 <!-- Links internos (BRIEF 11.1) -->
-<section class="mx-auto max-w-[1240px] px-5 py-16 text-center lg:px-10">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 text-center lg:px-10">
   <div class="flex flex-col justify-center gap-3.5 sm:flex-row">
     <a class="btn btn-salsa" href="<?php echo esc_url(home_url('/menu/')); ?>">See the Menu <?php echo teg_flor(); ?></a>
     <a class="btn btn-line text-serrano" href="<?php echo esc_url(home_url('/tacos/')); ?>">Meet the Cuts</a>

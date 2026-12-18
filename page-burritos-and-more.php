@@ -19,21 +19,21 @@ get_template_part('template-parts/page-hero', null, array(
     . '<a class="btn btn-serrano" href="' . esc_url(home_url('/menu/')) . '">See the Menu</a>',
 ));
 
-// Artículo => ilustración del manual (TODO: [PENDIENTE] fotos reales de cada platillo).
+// Artículo => ilustración oficial de producto (TODO: [PENDIENTE] fotos reales de cada platillo).
 $blocks = array(
-  'burrito'          => array('ic-taco.png', true),
-  'burrito-dinner'   => array('ic-taco.png', false),
-  'burrito-bowl'     => array('ic-guac.png', false),
-  'quesadilla'       => array('ic-quesadilla.png', false),
-  'quesadilla-queso' => array('ic-quesadilla.png', true),
-  'mulita'           => array('ic-quesadilla.png', false),
-  'sope'             => array('ic-consome.png', false),
-  'specialty-fries'  => array('ic-lime.png', false),
-  'nachos'           => array('ic-guac.png', true),
+  'burrito'          => array('ilustraciones/burrito.webp', false),
+  'burrito-dinner'   => array('ilustraciones/burrito.webp', true),
+  'burrito-bowl'     => array('ilustraciones/arroz.webp', false),
+  'quesadilla'       => array('ilustraciones/quesadilla.webp', false),
+  'quesadilla-queso' => array('ilustraciones/quesadilla.webp', true),
+  'mulita'           => array('ilustraciones/mulitas.webp', false),
+  'sope'             => array('ilustraciones/sopes.webp', false),
+  'specialty-fries'  => array('ilustraciones/fries.webp', false),
+  'nachos'           => array('ilustraciones/chips-salsa.webp', false),
 );
 ?>
 
-<section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-10 lg:py-[90px]" aria-label="Burritos, quesadillas and more">
+<section class="mx-auto max-w-(--teg-container) px-5 py-16 lg:px-10 lg:py-[90px]" aria-label="Burritos, quesadillas and more">
   <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
     <?php foreach ($blocks as $id => $image) {
       $item = teg_item($id);
@@ -51,8 +51,8 @@ $blocks = array(
 </section>
 
 <!-- ============ FOR THE KIDS ============ -->
-<section class="bg-maiz" aria-labelledby="kids-title">
-  <div class="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_auto] lg:px-10 lg:py-[90px]">
+<section class="print-ochre bg-maiz" aria-labelledby="kids-title">
+  <div class="mx-auto grid max-w-(--teg-container) items-center gap-10 px-5 py-16 lg:grid-cols-[1fr_auto] lg:px-10 lg:py-[90px]">
     <div>
       <h2 id="kids-title" class="t-display text-[46px] lg:text-[68px]">For the kids <span class="block text-salsa-deep">(and the picky adults)</span></h2>
       <p class="mt-4 max-w-[600px] text-lg">Cheese quesadilla, chips and salsa, a side of fries. Simple, mild and ready fast.</p>
@@ -71,8 +71,8 @@ $blocks = array(
 
 <!-- ============ CTA ============ -->
 <div class="awning rotate-180" aria-hidden="true"></div>
-<section class="bg-serrano">
-  <div class="mx-auto flex max-w-[1240px] flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
+<section class="print-green bg-serrano">
+  <div class="mx-auto flex max-w-(--teg-container) flex-col justify-center gap-3.5 px-5 py-12 sm:flex-row lg:px-10">
     <a class="btn btn-salsa" href="<?php echo esc_url(teg_link('order', 'burritos_page')); ?>"<?php echo teg_track_attrs('order_click', 'burritos_page'); ?>>Order for pickup <?php echo teg_flor(); ?></a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/tacos/')); ?>">Meet the Cuts</a>
     <a class="btn btn-line text-masa" href="<?php echo esc_url(home_url('/visit/')); ?>">Get Directions</a>

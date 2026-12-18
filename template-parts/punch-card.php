@@ -10,7 +10,7 @@
   <div class="grid grid-cols-5 gap-3.5">
     <?php for ($i = 0; $i < 10; $i++) : ?>
       <?php if ($i < 4) : ?>
-        <span class="aspect-square rounded-full bg-[length:88%] bg-center bg-no-repeat" style="background-image:url('<?php echo esc_url(teg_img('ic-taco.png')); ?>')"></span>
+        <span class="aspect-square rounded-full bg-[length:88%] bg-center bg-no-repeat" style="background-image:url('<?php echo esc_url(teg_img('ilustraciones/taco.webp')); ?>')"></span>
       <?php else : ?>
         <span class="aspect-square rounded-full border-[3px] border-dashed border-comal"></span>
       <?php endif; ?>
